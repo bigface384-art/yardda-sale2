@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Community Yard Sales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f4;--card:#fff;--text:#1d1b18;--muted:#6b6560;--accent:#2f7d5b;--accent-text:#fff;--border:#e5e0d8;--sold:#b3261e;--hot:#c2410c;--hot-bg:#fff4ed;--bid:#6d28d9;--bid-bg:#f5f0ff;--star:#d4a017;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161513;--card:#22201d;--text:#f1ede7;--muted:#a39d95;--accent:#5fb88f;--accent-text:#0f1f17;--border:#3a3733;--sold:#f2877f;--hot:#fb923c;--hot-bg:#2e2119;--bid:#c4b5fd;--bid-bg:#2a2438;--star:#f0c040}}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);padding-bottom:70px}
+header{padding:14px 16px 0;border-bottom:1px solid var(--border);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.hbtns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+h1{font-size:1.25rem;margin:0}
+h2{margin:0 0 6px;font-size:1.15rem}
+h3{margin:14px 0 6px;font-size:1rem}
+.plan{font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.plan.paid{color:var(--accent);border-color:var(--accent);font-weight:600}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tab{background:none;border:none;border-bottom:3px solid transparent;padding:8px 10px;color:var(--muted);cursor:pointer;white-space:nowrap;font-weight:600}
+.tab.active{color:var(--text);border-bottom-color:var(--accent)}
+.tab.hd.active{border-bottom-color:var(--hot)}
+.tab.bid.active{border-bottom-color:var(--bid)}
+input,select,textarea,button{font:inherit}
+input,select,textarea{padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);width:100%}
+button{padding:9px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-weight:600}
+button.danger{color:var(--sold);border-color:var(--sold)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.small{padding:6px 10px;font-size:.85rem}
+.link{background:none;border:none;padding:0;color:var(--accent);cursor:pointer;text-decoration:none;font-size:inherit}
+.link.on{font-weight:700}
+.controls{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0}
+.controls input{flex:1 1 180px;width:auto}
+.controls select{width:auto}
+main{padding:16px;max-width:920px;margin:0 auto}
+.banner{border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid}
+.banner h2{font-size:1.05rem}
+.banner p{margin:0;font-size:.9rem}
+.banner.bid{background:var(--bid-bg);border-color:var(--bid)}
+.banner.bid h2{color:var(--bid)}
+.banner.hd{background:var(--hot-bg);border-color:var(--hot)}
+.banner.hd h2{color:var(--hot)}
+.banner ul{margin:8px 0 0;padding-left:18px;font-size:.85rem;color:var(--muted)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.chip{white-space:nowrap;padding:6px 12px;border-radius:999px;font-size:.9rem}
+.chip.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.card.sold{opacity:.55}
+.card.hd{border-color:var(--hot)}
+.thumb{height:150px;background:var(--border) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem}
+.cbody{padding:12px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1rem}
+.meta{color:var(--muted);font-size:.85rem;margin:0}
+.price{font-weight:700;color:var(--accent)}
+.stars{color:var(--star);letter-spacing:1px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--muted);padding-top:4px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.badge.hd{color:var(--hot);border-color:var(--hot);font-weight:700}
+.badge.bid,.badge.barter{color:var(--bid);border-color:var(--bid);font-weight:700}
+.badge.sold{color:var(--sold);border-color:var(--sold)}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.overlay.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:620px;max-height:92vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+form{display:grid;gap:10px}
+form.inline{display:flex;gap:8px;align-items:center}
+form.inline input{flex:1}
+label{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}
+label.check{grid-template-columns:auto 1fr;align-items:start;color:var(--text)}
+label.check input{width:auto;margin-top:3px}
+.row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+.note{font-size:.8rem;color:var(--muted);margin-top:8px}
+.error{font-size:.85rem;color:var(--sold);margin-top:8px}
+#authSwitch{color:var(--star);font-weight:600}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:var(--card,#1c1f24);border-top:1px solid #333;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.bottomnav button{flex:1;background:none;border:0;color:var(--text);font-size:.8rem;padding:6px 2px}
+.bottomnav button.active{color:var(--star);font-weight:600}
+.box{border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.85rem;color:var(--muted);margin-top:10px}
+.box.hd{border-color:var(--hot);background:var(--hot-bg);color:var(--text)}
+.box.bidbox{border-color:var(--bid)}
+.box strong{color:var(--text)}
+.gallery{display:flex;gap:6px;overflow-x:auto;margin:8px 0}
+.gallery div{flex:0 0 200px;height:150px;border-radius:8px;background:var(--border) center/cover no-repeat}
+.bidlist{font-size:.9rem;margin-top:6px}
+.bidlist div{padding:4px 0;border-bottom:1px solid var(--border)}
+.listrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap;align-items:center}
+#accountTabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
+#accountTabs button{white-space:nowrap}
+#accountTabs button.active{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.thread{display:flex;flex-direction:column;gap:8px;margin:10px 0;max-height:50vh;overflow-y:auto}
+.bubble{max-width:80%;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:8px 10px;align-self:flex-start}
+.bubble.me{align-self:flex-end;background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.bubble.me .meta{color:var(--accent-text);opacity:.85}
+.inline-col{display:grid;gap:10px}
+footer{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));font-size:.75rem;color:var(--muted);text-align:center}
+
+/* Christmas theme */
+:root{--bg:#fffaf3;--card:#ffffff;--text:#2b2118;--muted:#6b5b4b;--accent:#1f6f43;--accent-text:#ffffff;--border:#eadfcf;--sold:#c62828;--star:#d4a017;--hot:#c2410c;--hot-bg:#fff4ea;--bid:#7b2cbf;--bid-bg:#f6effc}
+body{font-family:'Nunito',system-ui,sans-serif;font-size:16px;line-height:1.5}
+h1,h2,h3,.tab,button,.plan,.badge,.chip{font-family:'Fredoka',system-ui,sans-serif}
+h1{font-weight:700;color:#c62828}
+h1::before{content:"🎄 "}
+h1::after{content:" 🎁"}
+h2{font-weight:600;color:#1f6f43}
+h3{font-weight:600;font-style:italic;color:#8b1e1e}
+.price{font-weight:800;font-size:1.1em}
+.meta{font-style:italic}
+.card{border-radius:16px;border:2px solid #f0e4d2;box-shadow:0 2px 8px rgba(80,40,20,.08)}
+.card h3{font-style:normal;color:var(--text)}
+.badge{font-weight:700}
+button.primary{border-radius:999px;font-weight:700;box-shadow:0 2px 0 #14452a}
+.tab{font-weight:600}
+.tab.active{color:#c62828;border-bottom-color:#1f6f43}
+.banner h2{font-style:italic}
+.chip{font-weight:600}
+.chip.active{background:#1f6f43;border-color:#1f6f43;color:#fff}
+header{border-top:6px solid #c62828}
+footer{background:#fffaf3;border-top:3px dashed #c62828}
+.birds{font-size:1.1rem;letter-spacing:4px;margin-left:8px}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1d1a16;--card:#2a2520;--text:#f5efe6;--muted:#bfb3a3;--accent:#6fcf97;--accent-text:#0f1f14;--border:#40362c;--sold:#ff8a80;--star:#ffd54f;--hot-bg:#33241a;--bid-bg:#2b2238;--bid:#d1b3ff}
+  :root:not([data-theme="light"]) h2{color:#8fdcae}
+  :root:not([data-theme="light"]) h3{color:#ffb4a8}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline">
+    <h1>Community Yard Sales</h1><span class="birds" aria-hidden="true">🐦 🐦</span>
+    <div class="hbtns">
+      <span class="plan" id="planBadge">Free plan</span>
+      <button class="small" data-action="openPlan">Plans</button>
+      <button class="small" id="accountBtn" data-action="openAccount" hidden>Account</button>
+      <button class="small" id="authBtn" data-action="auth">Sign in</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-action="view:all">Sale Room</button>
+    <button class="tab" data-action="view:forum">Forum</button>
+  </div>
+  <div class="controls">
+    <input type="search" id="search" placeholder="Search items, streets, cities, or sellers">
+    <select id="sort">
+      <option value="newest">Newest</option>
+      <option value="views">Most viewed</option>
+      <option value="price-asc">Price: low to high</option>
+      <option value="price-desc">Price: high to low</option>
+    </select>
+    <button class="primary" data-action="openPost">+ List an item</button>
+  </div>
+  <div id="searchSuggest" hidden style="position:absolute;left:16px;right:16px;top:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;z-index:20;max-height:50vh;overflow:auto;box-shadow:0 6px 18px rgba(0,0,0,.25)"></div>
+</header>
+
+<main>
+  <div id="banner"></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>No listings match. Try another search or category.</div>
+</main>
+
+<nav class="bottomnav" id="bottomNav">
+  <button data-action="nav:home" class="active">🏠 Home</button>
+  <button data-action="nav:messages">💬 Messages</button>
+  <button data-action="nav:favorites">🔖 Favorites</button>
+  <button data-action="nav:settings">⚙️ Settings</button>
+</nav>
+
+<div class="overlay" id="detailOverlay"><div class="sheet" id="detailSheet"></div></div>
+<div class="overlay" id="cardOverlay"><div class="sheet" id="cardSheet"></div></div>
+<div class="overlay" id="profileOverlay"><div class="sheet" id="profileSheet"></div></div>
+<div class="overlay" id="threadOverlay"><div class="sheet" id="threadSheet"></div></div>
+
+<div class="overlay" id="legalOverlay">
+  <div class="sheet">
+    <div class="row" style="justify-content:space-between;margin-top:0"><h2 id="legalTitle">Info</h2><button class="small" data-action="closeOverlay:legalOverlay">Close</button></div>
+    <div class="legal-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">
+      <button class="small" data-action="legal:terms">Terms</button>
+      <button class="small" data-action="legal:about">About us</button>
+      <button class="small" data-action="legal:contact">Contact us</button>
+      <button class="small" data-action="legal:privacy">Privacy</button>
+      <button class="small" data-action="legal:guidelines">Guidelines &amp; policy</button>
+    </div>
+    <div id="legalBody" class="legal-body" style="font-size:.92rem;line-height:1.5;max-height:65vh;overflow:auto"></div>
+  </div>
+</div>
+
+<div class="overlay" id="accountOverlay">
+  <div class="sheet">
+    <div class="row" style="justify-content:space-between;margin-top:0"><h2>My account</h2><button class="small" data-action="closeOverlay:accountOverlay">Close</button></div>
+    <div id="accountTabs">
+      <button data-action="acct:profile">Profile</button>
+      <button data-action="acct:listings">My listings</button>
+      <button data-action="acct:favorites">Favorites</button>
+      <button data-action="acct:messages">Messages</button>
+      <button data-action="acct:password">Password</button>
+      <button data-action="acct:privacy">Privacy</button>
+      <button data-action="acct:security">Security</button>
+    </div>
+    <div id="accountBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="postOverlay">
+  <div class="sheet">
+    <h2 id="postTitle">List an item</h2>
+    <form id="postForm" data-form="listing">
+      <label>Item name<input name="title" required maxlength="80"></label>
+      <label>Category<select name="category" id="catSelect"></select></label>
+      <label>Sale type
+        <select name="sale">
+          <option value="fixed">Fixed price (free)</option>
+          <option value="bid">Bid (paid plan)</option>
+          <option value="barter">Barter (paid plan)</option>
+        </select>
+      </label>
+      <label>Price (USD)<input name="price" type="number" min="0" step="0.5" required></label>
+      <label id="minBidLabel" hidden>Starting bid (USD)<input name="minBid" type="number" min="0" step="0.5"></label>
+      <label id="wantsLabel" hidden>What would you accept in trade?<input name="wants" maxlength="120"></label>
+      <label>City<input name="city" maxlength="60" required></label>
+      <label>Pickup area (street or neighborhood, not your full address)<input name="area" required maxlength="80"></label>
+      <label>Sale date<input name="date" type="date" required></label>
+      <label>Description<textarea name="description" rows="3" maxlength="400"></textarea></label>
+      <label>Photos <span id="photoHint" class="note" style="margin:0"></span>
+        <input type="file" id="photoInput" accept="image/*" multiple>
+      </label>
+      <label class="check" id="hdLabel"><input type="checkbox" name="hd"> <span>List in Hot Deals (paid plan, AI verification)</span></label>
+      <div class="box hd" id="hdNotice" hidden>
+        <strong>Hot Deals AI verification notice.</strong>
+        AI agents search internet sources to check whether your item looks authentic and whether the value you state is supported. AI verification is an AI-generated claim and can make mistakes. It is not a guarantee. Buyers are responsible for verifying items and their knowledge of them before buying.
+        <label class="check" style="margin-top:8px"><input type="checkbox" id="hdAccept"> <span>I understand and accept this notice.</span></label>
+      </div>
+      <div class="error" id="postMsg"></div>
+      <div class="row">
+        <button type="button" data-action="closeOverlay:postOverlay">Cancel</button>
+        <button type="submit" class="primary">Save listing</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="overlay" id="authOverlay">
+  <div class="sheet">
+    <h2 id="authTitle">Sign in</h2>
+    <form data-form="auth" id="authForm">
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Password<input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
+      <div id="signupFields" hidden>
+        <label>First name<input name="first_name" maxlength="40" autocomplete="given-name"></label>
+        <label>Last name<input name="last_name" maxlength="40" autocomplete="family-name"></label>
+        <label>Age group<select name="age_group"><option value="">Choose one</option><option value="18-23">18-23</option><option value="24-29">24-29</option><option value="30-35">30-35</option><option value="36-41">36-41</option><option value="42-47">42-47</option><option value="48-53">48-53</option><option value="54-59">54-59</option><option value="60-65">60-65</option><option value="66+">66+</option></select></label>
+        <label>Home zip code (set once, you can request a change later)<input name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5"></label>
+        <label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="age18" style="margin-top:3px"> I confirm I am 18 years of age or older</label>
+      </div>
+      <div class="row">
+        <button type="button" data-action="closeOverlay:authOverlay">Cancel</button>
+        <button type="submit" class="primary" id="authSubmit">Sign in</button>
+      </div>
+    </form>
+    <p class="note"><a href="#" id="authSwitch">Need an account? Sign up</a></p>
+    <p class="note"><a href="#" id="forgotLink">Forgot password?</a></p>
+    <p class="error" id="authMsg"></p>
+    <form data-form="mfa" id="mfaForm" hidden>
+      <label>Code from your authenticator app<input name="code" inputmode="numeric" maxlength="6" required></label>
+      <div class="row"><button type="button" data-action="closeOverlay:authOverlay">Cancel</button><button type="submit" class="primary">Verify</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="overlay" id="planOverlay">
+  <div class="sheet">
+    <h2>Plans</h2>
+    <div class="box bidbox"><strong>Early Bird Free Promo Membership</strong>
+      <p class="meta" style="margin:6px 0 0">Every feature is free until January 1, 2027, including Barter &amp; Bid, Hot Deals, and unlimited photos. Paid pricing will be announced before the promo ends.</p>
+    </div>
+    <div class="box"><strong>Free:</strong> Browse, post fixed-price listings, 1 photo per listing.</div>
+    <div class="box bidbox"><strong><s>Paid: $10.00/month</s></strong> <span class="meta">Crossed off with thanks: free during the Early Bird promo for our first members.</span>
+      <ul style="margin:8px 0 0;padding-left:18px">
+        <li><strong>Barter &amp; Bid:</strong> open items to buyer bids or trade offers. Competitive bidding can push an item above its asking price, though results vary.</li>
+        <li>Unlimited photos per listing.</li>
+        <li>Hot Deals (HD) listing with AI verification.</li>
+      </ul>
+    </div>
+    <div class="row">
+      <button data-action="closeOverlay:planOverlay">Close</button>
+      <button class="primary" id="upgradeBtn" disabled>Promo active until 2027</button>
+    </div>
+    <p class="note" id="planNote"></p>
+  </div>
+</div>
+
+<footer><div class="birds" style="margin:0 0 4px;text-align:center" aria-hidden="true">🐦 ❄️ 🐦 ❄️ 🐦</div><p style="margin:0 0 6px;font-weight:600;color:var(--accent)">Bring your friends and fam on before the paid subscription begins on the 1st of the New Year!</p><div class="row" style="justify-content:center;gap:14px;margin:0 0 8px"><button class="link" data-action="legal:terms">Terms</button><button class="link" data-action="legal:about">About us</button><button class="link" data-action="legal:contact">Contact</button><button class="link" data-action="legal:privacy">Privacy</button><button class="link" data-action="legal:guidelines">Guidelines</button></div>Listings are posted by users. Buyers are responsible for verifying items before purchase. Once a sale is made or you communicate off-platform, we are not responsible for lost, damaged, or incorrect items. We do not assist with recovering, reselling, or brokering items.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+// ---- Backend config (publishable key is safe in the page) ----
+const SUPABASE_URL = "https://vlztbijpjpahwnjigweo.supabase.co";
+const SUPABASE_ANON = "sb_publishable_cpUhMc-Dc9_iSZtJ1esRuA_aILjW9Yt";
+const LS_SESSION = "yardSale_session_v1";
+const CATEGORIES = ["Furniture","Kids & Baby","Clothing","Electronics","Tools","Books & Media","Kitchen","Collectibles","Other"];
+
+const loadJSON = (k, f) => { try { const v = localStorage.getItem(k); if (v) return JSON.parse(v); } catch(e){} return f; };
+let session = loadJSON(LS_SESSION, null);
+let db = { listings:[], profiles:{}, likes:[], saves:[], bids:[], offers:[], reviews:[], hd:{}, messages:[] };
+let ui = { view:"forum", category:"All", plan:"free", accountTab:"profile", editingId:null, existingPhotos:[], authMode:"signin", viewed:new Set(), detailId:null, thread:null };
+
+const me = () => session ? session.user.id : null;
+const PROMO_UNTIL = "2027-01-01T00:00:00";
+const promoActive = () => Date.now() < new Date(PROMO_UNTIL).getTime();
+const isPaid = () => promoActive() || ui.plan === "paid";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$" + Number(n).toFixed(2);
+const fmtDate = d => d ? new Date(d + "T00:00:00").toLocaleDateString(undefined, {weekday:"short", month:"short", day:"numeric"}) : "";
+const fmtPosted = d => d ? new Date(d).toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"}) : "";
+const stars = n => "★".repeat(Math.round(Number(n))) + "☆".repeat(5 - Math.round(Number(n)));
+const pendingForMe = l => l.bid_state === "winning_bid_pending_token" && !l.is_sold && db.bids.some(b => b.id === l.winning_bid_id && b.bidder_id === me());
+const identityHidden = uid => uid !== me() && db.listings.some(l => l.owner_id === uid && pendingForMe(l));
+function sellerStats(id){ return identityHidden(id) ? null : sellerStatsRaw(id); }
+const nameOf = id => identityHidden(id) ? "Seller" : ((db.profiles[id] && db.profiles[id].display_name) || "Seller");
+const likesOf = id => db.likes.filter(x => x.listing_id === id).length;
+const likedByMe = id => !!me() && db.likes.some(x => x.listing_id === id && x.user_id === me());
+const savedByMe = id => db.saves.includes(id);
+const topBid = id => { const b = db.bids.filter(x => x.listing_id === id); return b.length ? Math.max(...b.map(x => Number(x.amount))) : null; };
+const mapUrl = l => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([l.area, l.city].filter(Boolean).join(", "));
+function sellerStatsRaw(id){
+  const rs = db.reviews.filter(r => r.seller_id === id);
+  if (!rs.length) return null;
+  const avg = rs.reduce((a, r) => a + r.rating, 0) / rs.length;
+  return { count: rs.length, avg: avg.toFixed(1), rec: Math.round(100 * rs.filter(r => r.recommend).length / rs.length) };
+}
+function saleBadge(l){
+  if (l.sale_type === "bid") { const t = topBid(l.id); return `<span class="badge bid">Bid${t != null ? " · top " + money(t) : ""}</span>`; }
+  if (l.sale_type === "barter") return `<span class="badge barter">Barter</span>`;
+  return "";
+}
+
+// ---- Session and API ----
+function saveSession(data){
+  session = { access_token: data.access_token, refresh_token: data.refresh_token,
+    expires_at: Math.floor(Date.now()/1000) + (data.expires_in || 3600),
+    user: { id: data.user.id, email: data.user.email } };
+  try { localStorage.setItem(LS_SESSION, JSON.stringify(session)); } catch(e){}
+}
+function clearSession(){ session = null; try { localStorage.removeItem(LS_SESSION); } catch(e){} }
+async function authCall(path, body){
+  const r = await fetch(SUPABASE_URL + path, { method:"POST", headers:{ apikey:SUPABASE_ANON, "Content-Type":"application/json" }, body: JSON.stringify(body) });
+  const data = await r.json().catch(() => ({}));
+  return { ok: r.ok, data };
+}
+async function getToken(){
+  if (!session) return null;
+  if (session.expires_at - Math.floor(Date.now()/1000) > 60) return session.access_token;
+  const r = await authCall("/auth/v1/token?grant_type=refresh_token", { refresh_token: session.refresh_token });
+  if (!r.ok || !r.data.access_token) { clearSession(); return null; }
+  saveSession(r.data);
+  return session.access_token;
+}
+async function api(path, { method="GET", body, prefer, token } = {}){
+  const headers = { apikey: SUPABASE_ANON, "Content-Type": "application/json" };
+  const t = token || await getToken();
+  if (t) headers.Authorization = "Bearer " + t;
+  if (prefer) headers.Prefer = prefer;
+  const r = await fetch(SUPABASE_URL + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+  if (r.status === 204) return null;
+  const data = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((data && (data.message || data.msg || data.error_description || data.error)) || ("Request failed (" + r.status + ")"));
+  return data;
+}
+async function uploadPhoto(file){
+  const t = await getToken();
+  if (!t) throw new Error("Sign in first.");
+  const safe = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const path = `${me()}/${Date.now()}-${Math.random().toString(36).slice(2,8)}-${safe}`;
+  const r = await fetch(`${SUPABASE_URL}/storage/v1/object/listing-photos/${path}`, {
+    method:"POST", headers:{ apikey:SUPABASE_ANON, Authorization:"Bearer " + t, "Content-Type": file.type || "application/octet-stream" }, body: file });
+  if (!r.ok) throw new Error("Photo upload failed.");
+  return `${SUPABASE_URL}/storage/v1/object/public/listing-photos/${path}`;
+}
+
+// ---- Load everything ----
+async function loadAll(){
+  try {
+    const [listings, profiles, likes, reviews, bids, offers, hd] = await Promise.all([
+      api("/rest/v1/listings?select=*&order=created_at.desc&limit=300"),
+      api("/rest/v1/profiles?select=id,display_name,city,zip_code,avatar_url"),
+      api("/rest/v1/likes?select=listing_id,user_id"),
+      api("/rest/v1/reviews?select=*"),
+      api("/rest/v1/bids?select=*&order=amount.desc"),
+      api("/rest/v1/offers?select=*&order=created_at.asc"),
+      api("/rest/v1/hd_verifications?select=*"),
+    ]);
+    db = { ...db, listings, likes, reviews, bids, offers,
+      profiles: Object.fromEntries(profiles.map(p => [p.id, p])),
+      hd: Object.fromEntries(hd.map(h => [h.listing_id, h])) };
+    if (me()) {
+      const [saves, messages, subs, cards, sellers] = await Promise.all([
+        api("/rest/v1/saves?select=listing_id"),
+        api("/rest/v1/messages?select=*&order=created_at.asc"),
+        api("/rest/v1/subscriptions?select=status"),
+        api("/rest/v1/payment_methods?select=user_id"),
+        api("/rest/v1/seller_accounts?select=charges_enabled,payouts_enabled"),
+      ]);
+      db.cardOnFile = Array.isArray(cards) && cards.some(c => c.user_id === me());
+      db.sellerReady = Array.isArray(sellers) && !!sellers[0]?.charges_enabled && !!sellers[0]?.payouts_enabled;
+      db.saves = saves.map(s => s.listing_id);
+      db.messages = messages;
+      ui.plan = subs.some(s => s.status === "active") ? "paid" : "free";
+    } else {
+      db.saves = []; db.messages = []; db.cardOnFile = false; db.sellerReady = false; ui.plan = "free";
+    }
+  } catch(e) { console.error(e); }
+  render();
+  if (isOpen("accountOverlay")) renderAccount();
+  if (isOpen("threadOverlay")) renderThread();
+  updateUnread();
+}
+async function refreshAll(detailId){
+  await loadAll();
+  if (detailId && isOpen("detailOverlay")) openDetail(detailId);
+}
+const isOpen = id => document.getElementById(id).classList.contains("open");
+const closeOverlay = id => { document.getElementById(id).classList.remove("open"); if (id === "detailOverlay") ui.detailId = null; };
+const openOverlay = id => document.getElementById(id).classList.add("open");
+
+// ---- Rendering ----
+function render(){ renderHeader(); renderBanner(); renderChips(); renderGrid(); renderAuthButtons(); }
+function renderHeader(){
+  const listBtn = document.querySelector('.controls button.primary');
+  if (listBtn) listBtn.hidden = ui.view === "forum";
+  document.getElementById("search").placeholder = ui.view === "forum" ? "Search posts, authors, or tags" : "Search items, streets, cities, or sellers";
+  const pb = document.getElementById("planBadge");
+  pb.textContent = promoActive() ? "Early Bird Free" : (isPaid() ? "Paid plan" : "Free plan");
+  pb.classList.toggle("paid", isPaid());
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.action === (ui.view === "forum" ? "view:forum" : "view:all")));
+}
+function renderAuthButtons(){
+  document.getElementById("authBtn").textContent = me() ? "Log out" : "Sign in";
+  document.getElementById("accountBtn").hidden = !me();
+}
+function renderBanner(){
+  const el = document.getElementById("banner");
+  if (ui.view === "bid") el.innerHTML = `<div class="banner bid"><h2>Barter &amp; Bid: more ways to earn from your items</h2><p>Paid sellers can open an item to bids or trade offers, instead of a fixed price. Competitive bidding can push a final price above the asking price, though results vary.</p></div>`;
+  else if (ui.view === "hd") el.innerHTML = `<div class="banner hd"><h2>Hot Deals (HD): high-value, limited, or in-demand items</h2><p>Each HD item is checked by AI agents searching internet sources for authenticity and supported value. Read before you buy:</p><ul><li>AI verification is an AI-generated claim and can make mistakes. It is not a guarantee.</li><li>Buyers are responsible for verifying items and their knowledge of them before purchase.</li><li>After a sale, or if you communicate off-platform, we are not responsible for lost, damaged, or incorrect items.</li><li>We do not assist with recovering, reselling, or brokering items.</li></ul></div>`;
+  else el.innerHTML = "";
+}
+function renderChips(){
+  const el = document.getElementById("chips");
+  if (ui.view === "forum") { el.innerHTML = ""; return; }
+  const types = [["all","Everything"],["bid","Barter & Bid"],["hd","Hot Deals (HD)"]];
+  const typeChips = types.map(([v,l]) => `<button class="chip ${ui.view === v ? "active" : ""}" data-action="view:${v}">${l}</button>`).join("");
+  const catChips = ui.view === "all"
+    ? ["All", ...CATEGORIES].map(c => `<button class="chip ${c === ui.category ? "active" : ""}" data-action="cat:${esc(c)}">${esc(c)}</button>`).join("")
+    : "";
+  el.innerHTML = typeChips + catChips;
+}
+function visible(){
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const sort = document.getElementById("sort").value;
+  let items = db.listings.filter(l => {
+    if (ui.view === "bid" && !["bid","barter"].includes(l.sale_type)) return false;
+    if (ui.view === "hd" && !l.is_hd) return false;
+    if (ui.view === "all" && ui.category !== "All" && l.category !== ui.category) return false;
+    if (!q) return true;
+    return [l.title, l.area, l.city, nameOf(l.owner_id)].some(v => String(v || "").toLowerCase().includes(q));
+  });
+  if (sort === "price-asc") items.sort((a,b) => a.price - b.price);
+  else if (sort === "price-desc") items.sort((a,b) => b.price - a.price);
+  else if (sort === "views") items.sort((a,b) => (b.views_count||0) - (a.views_count||0));
+  else items.sort((a,b) => new Date(b.created_at) - new Date(a.created_at));
+  return items;
+}
+function cardHTML(l){
+  const photo = (l.photos && l.photos[0]) ? `style="background-image:url('${esc(l.photos[0])}')"` : "";
+  const price = l.sale_type === "barter" ? `Trade: ${esc(l.wants || "open")}` : (l.sale_type === "bid" ? `Starts at ${money(l.min_bid ?? l.price)}` : money(l.price));
+  const st = sellerStats(l.owner_id);
+  const liked = likedByMe(l.id), saved = savedByMe(l.id);
+  return `<div class="card ${l.is_sold ? "sold" : ""} ${l.is_hd ? "hd" : ""}" data-action="open:${l.id}">
+    <div class="thumb" ${photo}>${(l.photos && l.photos[0]) ? "" : "No photo"}</div>
+    <div class="cbody">
+      <div class="badges">${l.is_hd ? '<span class="badge hd">HD · AI checked</span>' : ""}${saleBadge(l)}${l.is_sold ? '<span class="badge sold">Sold</span>' : ""}</div>
+      <h3>${esc(l.title)}</h3>
+      <div class="price">${price}</div>
+      <p class="meta"><button class="link" data-action="openProfile:${l.owner_id}">${esc(nameOf(l.owner_id))}</button> ${st ? `· <span class="stars">${stars(st.avg)}</span> ${st.avg} (${st.count})` : "· no ratings yet"}</p>
+      <p class="meta">${esc(l.city || "")}${l.city && l.area ? " · " : ""}${esc(l.area || "")} · Posted ${fmtPosted(l.created_at)}</p>
+      <div class="stats">
+        <span>👁 ${l.views_count || 0}</span>
+        <button class="link ${liked ? "on" : ""}" data-action="toggleLike:${l.id}">${liked ? "♥" : "♡"} ${likesOf(l.id)}</button>
+        <button class="link ${saved ? "on" : ""}" data-action="toggleSave:${l.id}">🔖 ${saved ? "Saved" : "Save"}</button>
+      </div>
+    </div></div>`;
+}
+function renderGrid(){
+  if (ui.view === "forum") {
+    document.getElementById("empty").hidden = true;
+    document.getElementById("grid").innerHTML = forumHTML();
+    return;
+  }
+  const items = visible();
+  document.getElementById("empty").hidden = items.length > 0;
+  document.getElementById("grid").innerHTML = items.map(cardHTML).join("");
+}
+
+// ---- Listing detail ----
+// ---- Bid room ----
+const PT = t => new Date(t).toLocaleString("en-US", { timeZone:"America/Los_Angeles", month:"short", day:"numeric", hour:"numeric", minute:"2-digit" }) + " PT";
+const minNextBid = l => { const top = topBid(l.id); return top != null ? top + 5 : (l.min_bid ?? 0); };
+function bidStatus(l){
+  if (!l.bid_ends_at || !l.bid_starts_at) return "notopen";
+  const now = Date.now();
+  if (now < new Date(l.bid_starts_at).getTime()) return "scheduled";
+  if (now >= new Date(l.bid_ends_at).getTime()) return "closed";
+  return "open";
+}
+function countdown(t){
+  let s = Math.max(0, Math.floor((new Date(t).getTime() - Date.now()) / 1000));
+  const d = Math.floor(s / 86400); s %= 86400;
+  const h = Math.floor(s / 3600); s %= 3600;
+  const m = Math.floor(s / 60);
+  return (d ? d + "d " : "") + h + "h " + m + "m";
+}
+function bidRoomHTML(l, id, mine, signed){
+  const status = bidStatus(l);
+  const bids = db.bids.filter(b => b.listing_id === id).sort((a, b) => b.amount - a.amount);
+  const top = bids[0];
+  const winner = l.winning_bid_id ? db.bids.find(b => b.id === l.winning_bid_id) : null;
+  const modeLabel = l.bid_mode === "chance" ? "Chance bid (up to 7 days)" : l.bid_mode === "fast" ? "Fast bid" : "";
+
+  let head;
+  if (l.is_sold) head = `<span class="badge sold">Sold${winner ? " to " + esc(nameOf(winner.bidder_id)) + " for " + money(winner.amount) : ""}</span>`;
+  else if (status === "notopen") head = "Not open yet.";
+  else if (status === "scheduled") head = `Opens ${PT(l.bid_starts_at)}`;
+  else if (status === "closed") head = `Closed ${PT(l.bid_ends_at)}`;
+  else head = `Open · closes ${PT(l.bid_ends_at)} · ${countdown(l.bid_ends_at)} left`;
+
+  const sellerSetup = (mine && status === "notopen" && !l.is_sold)
+    ? (db.sellerReady
+        ? `<form class="inline" data-form="openroom" data-id="${id}" style="margin-top:8px">
+             <select name="mode"><option value="fast">Fast bid</option><option value="chance">Chance bid (7 days)</option></select>
+             <select name="days"><option value="1">1 day (fast)</option><option value="2">2 days (fast)</option><option value="3">3 days (fast)</option></select>
+             <button class="primary" type="submit">Open bid room</button></form>`
+        : `<button class="primary small" data-action="startPayouts" style="margin-top:8px">Get paid: set up payouts first</button>
+           <div class="meta" style="margin-top:6px">Stripe asks for your bank details. You need this before you can open a bid room.</div>`)
+    : "";
+
+  const canBid = status === "open" && !l.is_sold && !mine;
+  const bidForm = canBid
+    ? (!signed
+        ? `<button class="small" data-action="signinPrompt" style="margin-top:8px">Sign in to bid</button>`
+        : !db.cardOnFile
+          ? `<button class="primary small" data-action="saveCard" style="margin-top:8px">Save a card to bid</button><div class="meta" style="margin-top:6px">Your card is not charged when you bid.</div>`
+          : `<form class="inline" data-form="bid" data-id="${id}" style="margin-top:8px"><input name="amount" type="number" step="0.01" min="${minNextBid(l)}" placeholder="Your bid (min ${money(minNextBid(l))})" required><button class="primary" type="submit">Place bid</button></form>
+             <div class="meta" style="margin-top:6px">Bids are binding.</div>`)
+    : "";
+
+  const tokenSection = (mine && top && !l.is_sold && l.bid_state === "winning_bid_pending_token")
+    ? `<div class="box" style="margin-top:8px;border:2px solid #ff6b6b"><strong>Accept winning bid</strong>
+        <div class="meta" style="margin-top:6px">To unlock this bid and message the buyer, buy a token. The fee goes to YAR'D and is kept even if the sale does not complete. Payment is arranged between you and the buyer.</div>
+        <div style="margin-top:6px">Winning bid: ${money(top.amount)} · Token fee: ${money(tokenFeeFor(top.amount))}</div>
+        <label style="display:flex;gap:8px;margin-top:8px;align-items:flex-start"><input type="checkbox" onchange="document.getElementById('buytoken-${id}').disabled=!this.checked" style="margin-top:3px"><span class="meta">I agree: bids are non-binding. YAR'D is not liable for any transaction, non-transaction, or outcome. Buyer and seller act at their own risk, and I release YAR'D from responsibility for this sale.</span></label>
+        <button class="primary small" id="buytoken-${id}" data-action="purchaseToken:${id}" disabled style="margin-top:8px;width:100%">Buy token for ${money(tokenFeeFor(top.amount))}</button></div>`
+    : "";
+
+  return `<div class="box bidbox"><strong>Bid room</strong> · ${esc(modeLabel)}
+      <div style="margin-top:6px">${head}</div>
+      <div class="bidlist">${bids.map(b => `<div>${esc(nameOf(b.bidder_id))}: ${money(b.amount)}${top && b.id === top.id ? " (high bid)" : ""}</div>`).join("") || "<div>No bids yet.</div>"}</div>
+      ${sellerSetup}${bidForm}${tokenSection}
+    </div>`;
+}
+
+function openDetail(id){
+  const l = db.listings.find(x => x.id === id);
+  if (!l) return;
+  ui.detailId = id;
+  if (!ui.viewed.has(id)) {
+    ui.viewed.add(id);
+    api("/rest/v1/rpc/increment_view", { method:"POST", body:{ lid:id }, prefer:"return=minimal" })
+      .then(() => { l.views_count = (l.views_count || 0) + 1; renderGrid(); }).catch(() => {});
+  }
+  const mine = me() === l.owner_id, signed = !!me();
+  const top = topBid(id);
+  const bids = db.bids.filter(b => b.listing_id === id);
+  const offers = db.offers.filter(o => o.listing_id === id);
+  const hd = db.hd[id];
+  const st = sellerStats(l.owner_id);
+  const liked = likedByMe(id), saved = savedByMe(id);
+  const gallery = (l.photos || []).length ? `<div class="gallery">${l.photos.map(p => `<div style="background-image:url('${esc(p)}')"></div>`).join("")}</div>` : "";
+  let html = `
+    <div class="badges">${l.is_hd ? '<span class="badge hd">HD · AI checked</span>' : ""}${saleBadge(l)}${l.is_sold ? '<span class="badge sold">Sold</span>' : ""}</div>
+    <h2 style="margin-top:8px">${esc(l.title)}</h2>
+    <div class="price">${l.sale_type === "fixed" ? money(l.price) : (l.sale_type === "bid" ? `Starts at ${money(l.min_bid ?? l.price)}` : `Trade: ${esc(l.wants || "open")}`)}</div>
+    <p class="meta"><button class="link" data-action="openProfile:${l.owner_id}">${esc(nameOf(l.owner_id))}</button>${st ? ` · <span class="stars">${stars(st.avg)}</span> ${st.avg} · ${st.rec}% recommend` : " · no ratings yet"}</p>
+    <p class="meta">${esc(l.city || "")} ${esc(l.area || "")} · Posted ${fmtPosted(l.created_at)}${l.sale_date ? ` · Sale ${fmtDate(l.sale_date)}` : ""}</p>
+    <div class="stats">
+      <span>👁 ${l.views_count || 0} views</span>
+      <button class="link ${liked ? "on" : ""}" data-action="toggleLike:${id}">${liked ? "♥" : "♡"} ${likesOf(id)} likes</button>
+      <button class="link ${saved ? "on" : ""}" data-action="toggleSave:${id}">🔖 ${saved ? "Saved" : "Save"}</button>
+      <a class="link" href="${mapUrl(l)}" target="_blank" rel="noopener">📍 View on map</a>
+    </div>
+    ${gallery}
+    <p>${esc(l.description || "No description provided.")}</p>`;
+
+  if (l.sale_type === "bid") html += bidRoomHTML(l, id, mine, signed);
+  if (l.sale_type === "barter") {
+    html += `<div class="box bidbox"><strong>Trade offers</strong> (${offers.length}) · Wants: ${esc(l.wants || "open")}
+      <div class="bidlist">${offers.map(o => `<div>${esc(nameOf(o.bidder_id))}: ${esc(o.offer_text)}</div>`).join("") || "<div>No offers yet.</div>"}</div>
+      ${l.is_sold || mine ? "" : signed
+        ? `<form class="inline" data-form="offer" data-id="${id}" style="margin-top:8px"><input name="text" maxlength="200" placeholder="What you would trade" required><button class="primary" type="submit">Send offer</button></form>`
+        : `<button class="small" data-action="signinPrompt" style="margin-top:8px">Sign in to make an offer</button>`}
+      ${mine && offers.length && !l.is_sold ? `<button class="primary small" data-action="acceptOffer:${id}" style="margin-top:8px">Accept latest offer</button>` : ""}
+    </div>`;
+  }
+  if (l.is_hd) {
+    html += `<div class="box hd"><strong>HD AI verification:</strong> ${esc(hd ? hd.status : "Pending")}${hd ? ` · confidence: ${esc(hd.confidence)}${hd.checked_at ? " · checked " + fmtPosted(hd.checked_at) : ""}` : ""}
+      ${hd && hd.sources && hd.sources.length ? `<div style="margin-top:6px">Sources: ${hd.sources.map(esc).join("; ")}</div>` : ""}
+      ${hd && hd.note ? `<div style="margin-top:6px">${esc(hd.note)}</div>` : ""}
+      <div style="margin-top:8px">AI can make mistakes. Verify the item yourself before buying. Once a sale is made or you communicate off-platform, we are not responsible for lost, damaged, or incorrect items.</div></div>`;
+  }
+  if (!mine) {
+    // Anyone can message the seller. Only the current winning bidder waits for the token purchase.
+    const isWinningBidder = l.bid_state === "winning_bid_pending_token"
+      && db.bids.some(b => b.id === l.winning_bid_id && b.bidder_id === me());
+    const canMessage = !isWinningBidder;
+    html += signed
+      ? (canMessage
+          ? `<div class="box"><strong>Message seller</strong><form class="inline" data-form="message" data-id="${id}" data-to="${l.owner_id}" style="margin-top:8px"><input name="body" maxlength="1000" placeholder="Hi, is this still available?" required><button class="primary" type="submit">Send</button></form></div>`
+          : `<div class="box"><strong>Message seller</strong><div class="meta" style="margin-top:6px">As the winning bidder, messaging opens once the seller buys the bid token.</div></div>`)
+      : `<button class="small" data-action="signinPrompt" style="margin-top:10px">Sign in to message the seller</button>`;
+  }
+  if (mine) {
+    html += `<div class="row" style="justify-content:flex-start;margin-top:12px">
+      <button class="small" data-action="editListing:${id}">Edit</button>
+      <button class="small" data-action="${l.is_sold ? "unmarkSold" : "markSold"}:${id}">${l.is_sold ? "Mark available" : "Mark sold"}</button>
+      <button class="small danger" data-action="deleteListing:${id}">Delete</button></div>`;
+  }
+  html += `<div class="row"><button data-action="closeOverlay:detailOverlay">Close</button></div>`;
+  document.getElementById("detailSheet").innerHTML = html;
+  const dl = db.listings.find(x => x.id === id);
+  if (dl && pendingForMe(dl)) {
+    const sheet = document.getElementById("detailSheet");
+    [...sheet.children].forEach(el => {
+      if (!el.querySelector("img") && !el.querySelector("[data-action^='closeOverlay']")) el.style.filter = "blur(6px)";
+    });
+    sheet.insertAdjacentHTML("afterbegin", '<div class="box" style="font-weight:600">Waiting to purchase token</div>');
+  }
+  openOverlay("detailOverlay");
+}
+
+// ---- Listing actions ----
+async function toggleLike(id){
+  if (!me()) return openAuth("Sign in to like listings.");
+  try {
+    if (likedByMe(id)) await api(`/rest/v1/likes?listing_id=eq.${id}&user_id=eq.${me()}`, { method:"DELETE", prefer:"return=minimal" });
+    else await api("/rest/v1/likes", { method:"POST", body:{ listing_id:id, user_id:me() }, prefer:"return=minimal" });
+    await refreshAll(ui.detailId);
+  } catch(e){ alert(e.message); }
+}
+async function toggleSave(id){
+  if (!me()) return openAuth("Sign in to save listings.");
+  try {
+    if (savedByMe(id)) await api(`/rest/v1/saves?listing_id=eq.${id}&user_id=eq.${me()}`, { method:"DELETE", prefer:"return=minimal" });
+    else await api("/rest/v1/saves", { method:"POST", body:{ listing_id:id, user_id:me() }, prefer:"return=minimal" });
+    await refreshAll(ui.detailId);
+  } catch(e){ alert(e.message); }
+}
+async function setSold(id, sold){
+  const target = db.listings.find(x => x.id === id);
+  if (sold && target && target.bid_state === "winning_bid_pending_token") {
+    alert("The winning bid must be paid with a token before this listing can be marked sold.");
+    return;
+  }
+  try { await api(`/rest/v1/listings?id=eq.${id}`, { method:"PATCH", body:{ is_sold:sold }, prefer:"return=minimal" }); await refreshAll(id); }
+  catch(e){ alert(e.message); }
+}
+async function deleteListing(id){
+  if (!confirm("Delete this listing? This can't be undone.")) return;
+  try { await api(`/rest/v1/listings?id=eq.${id}`, { method:"DELETE", prefer:"return=minimal" }); closeOverlay("detailOverlay"); await refreshAll(); }
+  catch(e){ alert(e.message); }
+}
+function tokenFeeFor(amount){ return amount < 550 ? 10 : amount < 2500 ? 50 : 150; }
+async function purchaseToken(id){
+  const top = db.bids.filter(b => b.listing_id === id).sort((a, b) => b.amount - a.amount)[0];
+  if (!top) return;
+  if (!confirm(`Buy a token for ${money(tokenFeeFor(top.amount))} to unlock the bid from ${nameOf(top.bidder_id)}? This fee is kept even if the sale does not complete.`)) return;
+  try {
+    await callFn("purchase-bid-token-corrected", { bid_id: top.id, listing_id: id });
+    alert("Token purchased. You can now message the buyer.");
+    await refreshAll(id);
+  } catch(e){ alert(e.message); }
+}
+async function openBidRoom(f){
+  const fd = new FormData(f);
+  try { await api("/rest/v1/rpc/open_bid_room", { method:"POST", body:{ p_listing:f.dataset.id, p_mode:String(fd.get("mode")), p_days:Number(fd.get("days")) }, prefer:"return=minimal" }); await refreshAll(f.dataset.id); }
+  catch(e){ alert(e.message); }
+}
+async function acceptOffer(id){
+  try { await api(`/rest/v1/listings?id=eq.${id}`, { method:"PATCH", body:{ is_sold:true }, prefer:"return=minimal" }); await refreshAll(id); }
+  catch(e){ alert(e.message); }
+}
+async function placeBid(f){
+  const l = db.listings.find(x => x.id === f.dataset.id); if (!l) return;
+  const min = minNextBid(l);
+  const amount = Number(new FormData(f).get("amount"));
+  if (!(amount >= min)) return alert("Your bid must be at least " + money(min));
+  try { await api("/rest/v1/bids", { method:"POST", body:{ listing_id:l.id, bidder_id:me(), amount }, prefer:"return=minimal" }); await refreshAll(l.id); }
+  catch(e){ alert(e.message); }
+}
+async function placeOffer(f){
+  const text = String(new FormData(f).get("text")).trim();
+  if (!text) return;
+  try { await api("/rest/v1/offers", { method:"POST", body:{ listing_id:f.dataset.id, bidder_id:me(), offer_text:text }, prefer:"return=minimal" }); await refreshAll(f.dataset.id); }
+  catch(e){ alert(e.message); }
+}
+async function sendMessage(f){
+  const body = String(new FormData(f).get("body")).trim();
+  if (!body) return;
+  try {
+    await api("/rest/v1/messages", { method:"POST", body:{ listing_id:f.dataset.id, sender_id:me(), recipient_id:f.dataset.to, body }, prefer:"return=minimal" });
+    f.reset();
+    await refreshAll(ui.detailId);
+  } catch(e){ alert(e.message); }
+}
+
+// ---- Posting and editing ----
+function openPost(id){
+  if (!me()) return openAuth("Sign in to post a listing.");
+  const f = document.getElementById("postForm");
+  f.reset();
+  document.getElementById("catSelect").innerHTML = CATEGORIES.map(c => `<option>${esc(c)}</option>`).join("");
+  ui.editingId = id || null;
+  ui.existingPhotos = [];
+  document.getElementById("postTitle").textContent = id ? "Edit listing" : "List an item";
+  if (id) {
+    const l = db.listings.find(x => x.id === id); if (!l) return;
+    f.title.value = l.title; f.category.value = l.category; f.sale.value = l.sale_type;
+    f.price.value = l.price; f.minBid.value = l.min_bid ?? ""; f.wants.value = l.wants || "";
+    f.city.value = l.city || ""; f.area.value = l.area || ""; f.date.value = l.sale_date || "";
+    f.description.value = l.description || ""; f.hd.checked = !!l.is_hd;
+    ui.existingPhotos = [...(l.photos || [])];
+  } else {
+    const p = db.profiles[me()]; if (p && p.city) f.city.value = p.city;
+  }
+  document.getElementById("postMsg").textContent = "";
+  refreshPostForm();
+  openOverlay("postOverlay");
+}
+function refreshPostForm(){
+  const f = document.getElementById("postForm");
+  const sale = f.sale.value, paid = isPaid();
+  f.querySelector('option[value="bid"]').disabled = !paid;
+  f.querySelector('option[value="barter"]').disabled = !paid;
+  document.getElementById("minBidLabel").hidden = sale !== "bid";
+  document.getElementById("wantsLabel").hidden = sale !== "barter";
+  f.minBid.required = sale === "bid";
+  f.wants.required = sale === "barter";
+  f.hd.disabled = !paid;
+  document.getElementById("hdLabel").style.opacity = paid ? "1" : "0.5";
+  const hdOn = f.hd.checked && paid;
+  document.getElementById("hdNotice").hidden = !hdOn;
+  document.getElementById("hdAccept").required = hdOn;
+  document.getElementById("photoHint").textContent = paid ? "(unlimited on paid plan)" : "(free plan: 1 photo)";
+}
+async function submitListing(f){
+  const d = new FormData(f);
+  const msg = document.getElementById("postMsg");
+  const sale = String(d.get("sale")), hd = !!d.get("hd");
+  if (!isPaid() && (sale !== "fixed" || hd)) return showPlan();
+  const files = [...document.getElementById("photoInput").files];
+  const max = isPaid() ? 99 : 1;
+  if (ui.existingPhotos.length + files.length > max) { msg.textContent = `Free plan allows ${max} photo per listing.`; return; }
+  const body = {
+    title: String(d.get("title")).trim(), category: String(d.get("category")),
+    sale_type: sale, price: Number(d.get("price")),
+    min_bid: sale === "bid" ? Number(d.get("minBid") || d.get("price")) : null,
+    wants: sale === "barter" ? String(d.get("wants")).trim() : null,
+    city: String(d.get("city")).trim(), area: String(d.get("area")).trim(),
+    sale_date: String(d.get("date")), description: String(d.get("description") || "").trim(), is_hd: hd
+  };
+  try {
+    msg.textContent = "Saving...";
+    const urls = [];
+    for (const file of files) urls.push(await uploadPhoto(file));
+    body.photos = [...ui.existingPhotos, ...urls];
+    if (ui.editingId) {
+      await api(`/rest/v1/listings?id=eq.${ui.editingId}`, { method:"PATCH", body, prefer:"return=minimal" });
+    } else {
+      body.owner_id = me();
+      await api("/rest/v1/listings", { method:"POST", body, prefer:"return=minimal" });
+    }
+    closeOverlay("postOverlay");
+    await refreshAll();
+  } catch(e){ msg.textContent = e.message; }
+}
+
+// ---- Seller profile and reviews ----
+function openProfile(uid){
+  const p = db.profiles[uid] || {};
+  const st = sellerStats(uid);
+  const theirs = db.listings.filter(l => l.owner_id === uid);
+  const rs = db.reviews.filter(r => r.seller_id === uid).sort((a,b) => new Date(b.created_at) - new Date(a.created_at));
+  const mine = me() === uid;
+  const myReview = db.reviews.find(r => r.seller_id === uid && r.reviewer_id === me());
+  const hidden = identityHidden(uid);
+  document.getElementById("profileSheet").innerHTML = `
+    <div class="row" style="gap:12px;align-items:center;margin-top:0">
+      ${p.avatar_url
+        ? `<img src="${esc(p.avatar_url)}" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover">`
+        : `<div style="width:72px;height:72px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;font-size:1.6rem">${esc((p.display_name || "?").charAt(0).toUpperCase())}</div>`}
+      <div>
+        <h2 style="margin:0">${hidden ? "Seller" : esc(p.display_name || "Seller")}</h2>
+        <p class="meta" style="margin:4px 0 0">${hidden ? "Waiting to purchase token" : (p.zip_code ? "Zip " + esc(p.zip_code) : "Zip not set") + (p.city ? " · " + esc(p.city) : "")}</p>
+      </div>
+    </div>
+    <div class="box">${hidden ? "Waiting to purchase token" : st ? `<strong><span class="stars">${stars(st.avg)}</span> ${st.avg}</strong> from ${st.count} rating${st.count > 1 ? "s" : ""} · ${st.rec}% would recommend` : "No ratings yet"}</div>
+    <h3>Listings (${theirs.length})</h3>
+    <div class="bidlist">${theirs.map(l => `<div><button class="link" data-action="open:${l.id}">${esc(l.title)}</button> · ${l.is_sold ? "Sold" : money(l.price)}</div>`).join("") || "<div>None yet.</div>"}</div>
+    <h3>Comments</h3>
+    <div class="bidlist">${rs.map(r => `<div><strong>${esc(nameOf(r.reviewer_id))}</strong> · <span class="stars">${"★".repeat(r.rating)}</span> · ${r.recommend ? "Recommends" : "Does not recommend"}${r.comment ? `<br>${esc(r.comment)}` : ""}</div>`).join("") || "<div>No comments yet.</div>"}</div>
+    ${mine ? "" : me()
+      ? `<h3>${myReview ? "Update your review" : "Leave a review"}</h3>
+         <form data-form="review" data-id="${uid}" class="inline-col">
+           <label>Rating<select name="rating">${[5,4,3,2,1].map(n => `<option value="${n}" ${myReview && myReview.rating === n ? "selected" : ""}>${n} star${n > 1 ? "s" : ""}</option>`).join("")}</select></label>
+           <label class="check"><input type="checkbox" name="recommend" ${!myReview || myReview.recommend ? "checked" : ""}> <span>I recommend this seller</span></label>
+           <label>Comment (optional)<textarea name="comment" rows="2" maxlength="500">${esc(myReview ? myReview.comment || "" : "")}</textarea></label>
+           <button class="primary" type="submit">Submit</button>
+         </form>`
+      : `<button class="small" data-action="signinPrompt" style="margin-top:10px">Sign in to leave a review</button>`}
+    ${me() && uid !== me() ? `<div class="row" style="justify-content:flex-start"><button class="primary small" data-action="dmOpen:${uid}">Message</button></div>` : ""}
+    <div class="row"><button data-action="closeOverlay:profileOverlay">Close</button></div>`;
+  if (hidden) document.querySelectorAll("#profileSheet .bidlist").forEach(el => el.style.filter = "blur(6px)");
+  openOverlay("profileOverlay");
+}
+async function submitReview(f){
+  const d = new FormData(f);
+  const btn = f.querySelector('button[type="submit"]');
+  if (btn) { btn.disabled = true; btn.style.opacity = ".5"; btn.textContent = "Saving..."; }
+  try {
+    await api("/rest/v1/reviews?on_conflict=seller_id,reviewer_id", { method:"POST", prefer:"resolution=merge-duplicates,return=minimal",
+      body:{ seller_id:f.dataset.id, reviewer_id:me(), rating:Number(d.get("rating")), recommend:!!d.get("recommend"), comment:String(d.get("comment") || "").trim() || null } });
+    await loadAll();
+    openProfile(f.dataset.id);
+  } catch(e){
+    if (btn) { btn.disabled = false; btn.style.opacity = ""; btn.textContent = "Submit"; }
+    alert(e.message);
+  }
+}
+
+// ---- Account page ----
+let navTab = "home";
+function updateNav(){
+  document.querySelectorAll("#bottomNav button").forEach(b => b.classList.toggle("active", b.dataset.action === "nav:" + navTab));
+}
+function navTo(t){
+  navTab = t;
+  if (t === "home"){
+    closeOverlay("accountOverlay");
+    ui.view = "all";
+    render();
+    updateNav();
+    return;
+  }
+  if (!me()) return openAuth("Sign in to open your account.");
+  ui.accountTab = (t === "settings") ? "profile" : t;
+  openOverlay("accountOverlay");
+  renderAccount();
+  updateNav();
+}
+const LEGAL = {
+  terms: { title: "Terms of Service", html: `
+<p><em>Effective date: [EFFECTIVE DATE]</em></p>
+<h3>1. Agreement</h3>
+<p>By using Community Yard Sales (the "Platform"), operated by [COMPANY NAME] ("we," "us"), you agree to these Terms. If you do not agree, do not use the Platform. You must be at least 18 years old and able to enter a binding contract.</p>
+<h3>2. What the Platform is</h3>
+<p>The Platform lets people post items, place bids, and message each other. We are not a party to any sale, purchase, or trade between users. We do not take possession of items, we do not set prices, and we do not guarantee that any item, buyer, or seller is as described. Payment for items is arranged between buyer and seller outside the Platform.</p>
+<h3>3. Bids</h3>
+<p>Bids placed on the Platform are non-binding expressions of interest. A winning bid becomes a sale only if the parties agree to complete it. Sellers who choose to accept a winning bid must purchase an acceptance token, as described below.</p>
+<h3>4. Acceptance tokens and fees</h3>
+<p>To accept a winning bid and unlock messaging with the buyer, the seller pays a token fee: $10 for winning bids under $550, $50 for bids from $550 to $2,499, and $150 for bids of $2,500 or more. Listing and subscription fees are shown in the app. Fees are paid to us and are not refundable, including when a sale does not complete.</p>
+<h3>5. Deadlines and penalties</h3>
+<p>After a winning bid is set, the seller has 24 hours to purchase the token. If the seller does not, the listing is temporarily hidden for 3 days, the seller cannot relist the same item during that time, and the buyer is notified that the bid has expired.</p>
+<h3>6. User conduct</h3>
+<p>You agree not to post false, misleading, or illegal listings; to list only items you have the right to sell; to follow the Guidelines &amp; policy; and to comply with all laws that apply to you, including laws on sales tax, local permits, and the sale of regulated items.</p>
+<h3>7. Disclaimers</h3>
+<p>The Platform is provided "as is" and "as available." We do not guarantee that the Platform will be uninterrupted, error-free, or that any user will complete a transaction.</p>
+<h3>8. Limitation of liability</h3>
+<p>To the fullest extent allowed by law, [COMPANY NAME] is not liable for any indirect, incidental, or consequential damages, or for any loss arising from a transaction, a failed transaction, a bid, an item's condition or authenticity, or the conduct of any user. Our total liability for any claim is limited to the fees you paid us in the 12 months before the claim.</p>
+<h3>9. Indemnity</h3>
+<p>You agree to indemnify and hold harmless [COMPANY NAME] from claims arising from your listings, bids, transactions, or your breach of these Terms.</p>
+<h3>10. Termination</h3>
+<p>We may suspend or remove listings or accounts that violate these Terms or the Guidelines, with or without notice.</p>
+<h3>11. Changes</h3>
+<p>We may update these Terms. Continued use after changes means you accept them.</p>
+<h3>12. Governing law and disputes</h3>
+<p>These Terms are governed by the laws of [GOVERNING STATE], without regard to conflict-of-law rules. Disputes will be resolved in the courts located in [COUNTY, STATE] unless the law requires otherwise.</p>
+<h3>13. Contact</h3>
+<p>Questions about these Terms: [CONTACT EMAIL].</p>` },
+
+  about: { title: "About us", html: `
+<h3>Community Yard Sales</h3>
+<p>Community Yard Sales is a local marketplace for neighbors to sell, trade, and bid on items they no longer need, from furniture and tools to collectibles and cars.</p>
+<h3>How it works</h3>
+<ul>
+<li>Sellers post items with photos and a description.</li>
+<li>Buyers browse, save favorites, message sellers, and place bids where bidding is offered.</li>
+<li>When a bidding period ends, the highest bid becomes the winning bid. The seller can accept it by purchasing a token, which unlocks messaging with the buyer.</li>
+<li>Buyer and seller arrange payment and pickup or delivery directly.</li>
+</ul>
+<h3>What we are not</h3>
+<p>We are not a payment processor, a broker, or an agent for buyers or sellers. We do not inspect items. Please read the Guidelines &amp; policy before you buy or sell.</p>
+<h3>Who runs this</h3>
+<p>[COMPANY NAME], [MAILING ADDRESS].</p>` },
+
+  contact: { title: "Contact us", html: `
+<h3>Get in touch</h3>
+<p>General questions and account help: <strong>[CONTACT EMAIL]</strong></p>
+<p>Report a listing or user: <strong>[REPORTS EMAIL]</strong>. Include the listing title, the listing link, and what concerned you.</p>
+<p>Legal notices: <strong>[LEGAL EMAIL]</strong>, [MAILING ADDRESS].</p>
+<h3>Response times</h3>
+<p>We aim to reply within [RESPONSE TIME] on business days. Reports involving safety, fraud, or minors are prioritized.</p>
+<h3>Emergencies</h3>
+<p>If someone is in danger, contact local emergency services first.</p>` },
+
+  privacy: { title: "Privacy Policy", html: `
+<p><em>Effective date: [EFFECTIVE DATE]</em></p>
+<p>This Privacy Policy explains what Community Yard Sales (the "Platform") collects, how we use it, who sees it, and the choices you have. It is operated by [COMPANY NAME], [MAILING ADDRESS]. Questions: [PRIVACY EMAIL].</p>
+<h3>1. Information you give us</h3>
+<ul>
+<li><strong>Account:</strong> email address, password (stored in encrypted form by our sign-in provider), first name, last name, username, age group, and home zip code.</li>
+<li><strong>Age confirmation:</strong> that you confirmed you are 18 or older, and when. We do not store your birth date.</li>
+<li><strong>Profile:</strong> display name, city, and an optional profile photo.</li>
+<li><strong>Activity:</strong> listings, photos, bids, offers, reviews, messages, forum posts, replies, poll votes, and reports you submit.</li>
+<li><strong>Payments:</strong> handled by Stripe. We do not store your full card number.</li>
+</ul>
+<h3>2. Information collected automatically</h3>
+<ul>
+<li><strong>Technical data:</strong> your IP address, browser type, and the pages you visit. Our hosting and database providers receive this when you use the site.</li>
+<li><strong>Device permissions:</strong> notifications, microphone, photos, camera, and location, but only the ones you choose in the Privacy tab. Location is used while you use the app, and we do not store your exact location.</li>
+<li><strong>Usage data:</strong> collected only if you turn on usage data in the Privacy tab. It is off by default.</li>
+</ul>
+<h3>3. What other people can see</h3>
+<p>Your username, profile photo, zip code, city, listings, reviews, forum posts, replies, and poll votes are visible to other users and to visitors who are not signed in. Private messages are visible only to the sender and the recipient. Bid amounts and penalty status can be seen by the people involved in that sale.</p>
+<h3>4. How we use information</h3>
+<p>We use it to run your account, show listings and forum posts, send sign-in and password emails and the notifications you choose, process bids and payments, protect the Platform from fraud and abuse, enforce our Guidelines, keep penalty records, and meet legal requirements.</p>
+<h3>5. Who we share it with</h3>
+<ul>
+<li><strong>Service providers:</strong> Supabase (database, file storage, and sign-in), GitHub (website hosting), Resend (email), and Stripe (payments). They process information only to provide their services to us.</li>
+<li><strong>Sales and advertising:</strong> we do not sell your personal information for money. Sharing with third parties for advertising is off by default. If you turn it on in the Privacy tab, we will update this policy first.</li>
+<li><strong>Legal requests:</strong> we may disclose information when required by law or to protect people's safety.</li>
+</ul>
+<h3>6. How long we keep information</h3>
+<p>When you delete your account, we remove your login, profile, listings, posts, replies, reviews, and messages you sent. We keep penalty and fraud records without your name or account link, so the rules stay enforceable. We keep payment records for as long as the law requires.</p>
+<h3>7. Your choices</h3>
+<p>In the Privacy tab of your Account, you can change device permissions, turn data collection and sharing on or off, unsubscribe from notifications, request a zip code change, or delete your account. You can also contact us at [PRIVACY EMAIL].</p>
+<h3>8. California privacy rights</h3>
+<p>If you live in California, you can ask what personal information we have about you, ask us to correct or delete it, and opt out of the sale or sharing of personal information. The "Do Not Sell or Share" choice is the sharing switch in the Privacy tab. We will not treat you differently for using these rights.</p>
+<h3>9. Children</h3>
+<p>The Platform is for adults 18 and older. We do not knowingly collect information from anyone under 18. If you believe a minor has created an account, contact us so we can remove it.</p>
+<h3>10. Security</h3>
+<p>We use reasonable safeguards, but no online service is completely secure. Protect your password, and tell us right away if you think your account has been used without permission.</p>
+<h3>11. Changes</h3>
+<p>We may update this policy. We will post the new date at the top of this page when we do.</p>
+` },
+  guidelines: { title: "Guidelines & policy", html: `
+<h3>Prohibited items</h3>
+<p>Do not list items that are illegal to sell or possess where you live, including: firearms, ammunition, explosives, and weapons regulated by law; alcohol, tobacco, vaping products, and controlled substances or drug paraphernalia; stolen goods; counterfeit items; recalled products; live animals; human remains or body parts; adult content; and services or items that facilitate fraud or harm.</p>
+<h3>Regulated and restricted items</h3>
+<p>Some items need a license, permit, title, or safety certification. Vehicles need a clear title and must be sold in compliance with local law. Sellers are responsible for meeting these requirements.</p>
+<h3>Accurate listings</h3>
+<p>Describe condition honestly, disclose damage and defects, and use current photos of the actual item. Do not use stock photos for used goods.</p>
+<h3>Bidding rules</h3>
+<ul>
+<li>Bid only if you intend to buy at the bid amount.</li>
+<li>Sellers may not bid on their own items or use shill accounts.</li>
+<li>Bids are non-binding, but repeated bids with no intent to buy can lead to account action.</li>
+</ul>
+<h3>Payments and safety</h3>
+<ul>
+<li>Arrange payment directly with the other party. We never ask for your bank or card details in messages.</li>
+<li>Be cautious of anyone asking you to pay in gift cards, wire transfers, or crypto, or who asks you to move the conversation off the Platform to a fast or unusual payment method.</li>
+<li>Meet in a public place for local pickups when possible, and inspect items before you pay.</li>
+<li>For cars and high-value items, verify title and identity, and consider a professional inspection.</li>
+</ul>
+<h3>Seller deadlines</h3>
+<p>Sellers who win a bid must purchase the acceptance token within 24 hours. Missing the deadline results in a 3-day listing hold and a penalty record.</p>
+<h3>Reporting and enforcement</h3>
+<p>Report problems through the Contact page. We may remove listings, limit or suspend accounts, and cooperate with law enforcement when required. Enforcement decisions are at our discretion.</p>
+<h3>Liability reminder</h3>
+<p>Transactions happen between users. We are not responsible for the condition, legality, or delivery of items, or for whether a sale completes. Read the Terms of Service for full details.</p>` }
+};
+function openLegal(key){
+  const page = LEGAL[key]; if (!page) return;
+  document.getElementById("legalTitle").textContent = page.title;
+  document.getElementById("legalBody").innerHTML = page.html;
+  openOverlay("legalOverlay");
+}
+
+async function renderPrivacy(body){
+  let c = {};
+  try {
+    const rows = await api(`/rest/v1/user_consents?select=*&user_id=eq.${me()}`);
+    c = (rows && rows[0]) || {};
+  } catch(e){ body.innerHTML = `<p class="empty">Could not load your privacy settings. ${esc(e.message)}</p>`; return; }
+  const row = (key, label, help) => `<label style="display:flex;gap:10px;align-items:flex-start;margin:10px 0"><input type="checkbox" data-consent="${key}" ${c[key] ? "checked" : ""} style="margin-top:4px"><span><strong>${label}</strong><br><span class="meta">${help}</span></span></label>`;
+  body.innerHTML = `<div style="margin-top:12px">
+    <h3>Device access</h3>
+    <p class="meta">Choose what the app may use. Your browser also asks for permission the first time a feature needs it. Turning a switch off here does not remove a permission already granted in your browser or phone settings.</p>
+    ${row("device_notifications","Notifications","Bid updates, token deadline reminders, and new messages.")}
+    ${row("device_microphone","Microphone","Only for voice notes in messages, if that feature is used.")}
+    ${row("device_photos","Photos","Choose photos from your phone when you post a listing.")}
+    ${row("device_camera","Camera","Take photos of items to post.")}
+    ${row("device_location","Location","Used to show nearby listings and suggest a pickup area while you use the app. We do not store your exact location.")}
+    <h3 style="margin-top:18px">Data and sharing (optional)</h3>
+    ${row("data_collection","Usage data","Let us collect how you use the app to improve it. Off by default.")}
+    ${row("third_party_sharing","Sharing with third parties","Let us share or sell your data to third parties, including for advertising. Off by default. You can turn it off at any time.")}
+    <p class="meta">California residents: this switch is your "Do Not Sell or Share" choice. Questions? <a href="#" data-action="legal:contact">Contact us</a>.<br>Read our <a href="#" data-action="legal:privacy">Privacy Policy</a>.</p>
+    <h3 style="margin-top:18px">Unsubscribe</h3>
+    <button class="small" data-action="unsubscribeAll">Turn off notifications and data sharing</button>
+    <div class="meta" style="margin-top:6px">Turns off notifications, usage data, and third-party sharing in one step.</div>
+    <div style="margin-top:18px;padding:10px;border:1px solid #a33;border-radius:8px">
+      <strong>Delete account</strong>
+      <div class="meta" style="margin:6px 0">Permanently deletes your login and personal details. Account deletion will be available once the delete function is set up.</div>
+      <button class="small danger" data-action="deleteAccount">Delete my account</button>
+    </div>
+  </div>`;
+}
+// Saves a consent switch the moment it changes
+document.addEventListener("change", async (e) => {
+  const cb = e.target.closest && e.target.closest("input[data-consent]");
+  if (!cb) return;
+  const key = cb.dataset.consent;
+  if (key === "device_notifications" && cb.checked && "Notification" in window && Notification.permission === "default") {
+    try { await Notification.requestPermission(); } catch(_) {}
+  }
+  try {
+    await api("/rest/v1/user_consents?on_conflict=user_id", { method:"POST", prefer:"resolution=merge-duplicates,return=minimal",
+      body:{ user_id: me(), [key]: cb.checked, updated_at: new Date().toISOString() } });
+  } catch(err){ cb.checked = !cb.checked; alert("Could not save that choice: " + err.message); }
+});
+async function unsubscribeAll(){
+  if (!confirm("Turn off notifications, usage data, and third-party sharing?")) return;
+  try {
+    await api("/rest/v1/user_consents?on_conflict=user_id", { method:"POST", prefer:"resolution=merge-duplicates,return=minimal",
+      body:{ user_id: me(), device_notifications:false, data_collection:false, third_party_sharing:false, updated_at:new Date().toISOString() } });
+    renderAccount();
+  } catch(e){ alert(e.message); }
+}
+async function deleteAccount(){
+  if (!me()) return openAuth("Sign in to delete your account.");
+  if (!confirm("Delete your account? This permanently removes your login, your listings, and your personal details. This cannot be undone.")) return;
+  if (!confirm("Last check: delete my account now?")) return;
+  try {
+    await callFn("delete-account", {});
+    clearSession();
+    alert("Your account has been deleted.");
+    location.reload();
+  } catch(e){ alert("Could not delete your account: " + e.message); }
+}
+
+async function saveZip(f){
+  const zip = String(new FormData(f).get("zip") || "").trim();
+  if (!/^[0-9]{5}$/.test(zip)) return alert("Enter a 5-digit zip code.");
+  if (!confirm(`Save ${zip} as your home zip code? It can't be changed yourself after this. To change it later, submit a request.`)) return;
+  try {
+    await api(`/rest/v1/profiles?id=eq.${me()}`, { method:"PATCH", body:{ zip_code: zip }, prefer:"return=minimal" });
+    await refreshAll();
+    renderAccount();
+  } catch(e){ alert(e.message); }
+}
+async function requestZipChange(f){
+  const d = new FormData(f);
+  const requested = String(d.get("requested_zip") || "").trim();
+  const current = (db.profiles[me()] || {}).zip_code || null;
+  if (!/^[0-9]{5}$/.test(requested)) return alert("Enter a 5-digit zip code.");
+  if (requested === current) return alert("That is already your zip code.");
+  try {
+    await api("/rest/v1/zip_change_requests", { method:"POST", prefer:"return=minimal",
+      body:{ user_id: me(), current_zip: current, requested_zip: requested, reason: String(d.get("reason") || "").trim() || null } });
+    alert("Request submitted. We will review it and update your zip code.");
+    renderAccount();
+  } catch(e){ alert(e.message); }
+}
+
+async function saveAvatar(f){
+  const file = new FormData(f).get("photo");
+  if (!file || !file.size) return alert("Choose a photo first.");
+  if (file.size > 5 * 1024 * 1024) return alert("Please choose a photo under 5 MB.");
+  try {
+    const t = await getToken();
+    const path = `${me()}/avatar-${Date.now()}.jpg`;
+    const r = await fetch(`${SUPABASE_URL}/storage/v1/object/avatars/${path}`, {
+      method:"POST", headers:{ apikey:SUPABASE_ANON, Authorization:"Bearer " + t, "Content-Type": file.type || "image/jpeg" }, body: file });
+    if (!r.ok) throw new Error("Photo upload failed.");
+    const url = `${SUPABASE_URL}/storage/v1/object/public/avatars/${path}`;
+    await api(`/rest/v1/profiles?id=eq.${me()}`, { method:"PATCH", body:{ avatar_url: url }, prefer:"return=minimal" });
+    await refreshAll();
+    renderAccount();
+  } catch(e){ alert(e.message); }
+}
+async function sendPasswordReset(){
+  const email = String(document.querySelector('#authForm input[name="email"]').value || "").trim();
+  const msg = document.getElementById("authMsg");
+  if (!email) { msg.textContent = "Enter your email above, then tap Forgot password again."; return; }
+  msg.textContent = "Sending...";
+  const redirectTo = encodeURIComponent("https://bigface384-art.github.io/yardda-sale/");
+  const r = await authCall(`/auth/v1/recover?redirect_to=${redirectTo}`, { email });
+  msg.textContent = r.ok
+    ? "If an account exists for that email, a reset link is on its way. Check your spam folder."
+    : (r.data.msg || r.data.error_description || "Could not send the reset email. Try again later.");
+}
+async function handleRecoveryLink(){
+  if (!location.hash.includes("type=recovery")) return;
+  const params = new URLSearchParams(location.hash.slice(1));
+  const access = params.get("access_token"), refresh = params.get("refresh_token");
+  history.replaceState(null, "", location.pathname + location.search);
+  if (!access) return;
+  const r = await fetch(SUPABASE_URL + "/auth/v1/user", { headers:{ apikey:SUPABASE_ANON, Authorization:"Bearer " + access } });
+  const u = await r.json().catch(() => null);
+  if (!r.ok || !u || !u.id) { alert("That reset link is invalid or has expired. Request a new one."); return; }
+  saveSession({ access_token: access, refresh_token: refresh, expires_in: Number(params.get("expires_in") || 3600), user: { id: u.id, email: u.email } });
+  renderAuthButtons();
+  ui.accountTab = "password";
+  openOverlay("accountOverlay");
+  renderAccount();
+  alert("Enter your new password on the Password tab.");
+}
+
+let pendingMfa = null;
+let mfaFactorId = null;
+function showAuthForm(){
+  document.getElementById("authForm").hidden = false;
+  document.getElementById("mfaForm").hidden = true;
+  pendingMfa = null;
+}
+async function verifySignInCode(f){
+  const msg = document.getElementById("authMsg");
+  const code = String(new FormData(f).get("code") || "").trim();
+  if (!pendingMfa) { showAuthForm(); return; }
+  msg.textContent = "Checking code...";
+  const hdr = { apikey: SUPABASE_ANON, Authorization: "Bearer " + pendingMfa.access, "Content-Type": "application/json" };
+  try {
+    const cr = await fetch(`${SUPABASE_URL}/auth/v1/factors/${pendingMfa.factorId}/challenge`, { method:"POST", headers:hdr, body:"{}" });
+    const cd = await cr.json().catch(() => ({}));
+    if (!cr.ok || !cd.id) { msg.textContent = cd.msg || "Could not start the code check. Try again."; return; }
+    const vr = await fetch(`${SUPABASE_URL}/auth/v1/factors/${pendingMfa.factorId}/verify`, { method:"POST", headers:hdr, body: JSON.stringify({ challenge_id: cd.id, code }) });
+    const vd = await vr.json().catch(() => ({}));
+    if (!vr.ok || !vd.access_token) { msg.textContent = "That code did not match. Use the newest code from your app."; return; }
+    saveSession(vd);
+    showAuthForm();
+    f.reset();
+    msg.textContent = "";
+    closeOverlay("authOverlay");
+    renderAuthButtons();
+    await refreshAll();
+  } catch(e){ msg.textContent = "Could not verify the code. Try again."; }
+}
+async function renderSecurity(body){
+  let user;
+  try { user = await api("/auth/v1/user"); }
+  catch(e){ body.innerHTML = `<p class="empty">Could not load security settings. ${esc(e.message)}</p>`; return; }
+  const on = (user.factors || []).find(x => x.factor_type === "totp" && x.status === "verified");
+  body.innerHTML = on
+    ? `<div style="margin-top:12px"><h3>Two-step sign-in</h3>
+         <p class="meta">On. You'll enter a code from your authenticator app each time you sign in.</p>
+         <button class="small danger" data-action="mfaOff:${on.id}">Turn off</button></div>`
+    : `<div style="margin-top:12px"><h3>Two-step sign-in</h3>
+         <p class="meta">Add an authenticator app such as Google Authenticator or Microsoft Authenticator. You'll enter a code from it when you sign in.</p>
+         <button class="primary small" data-action="mfaSetup">Set up authenticator app</button>
+         <div id="mfaSetupBox" style="margin-top:10px"></div></div>`;
+}
+async function startMfaSetup(){
+  const box = document.getElementById("mfaSetupBox");
+  box.innerHTML = `<p class="meta">Preparing...</p>`;
+  try {
+    const d = await api("/auth/v1/factors", { method:"POST", body:{ factor_type:"totp", friendly_name:"Authenticator-"+Date.now() } });
+    mfaFactorId = d.id;
+    box.innerHTML = `<div class="box">
+      <p class="meta">Scan this code with Google Authenticator or Microsoft Authenticator, or type the key in by hand.</p>
+      <img src="${esc(d.totp.qr_code)}" alt="Authenticator QR code" style="width:180px;height:180px;background:#fff;border-radius:8px">
+      <p class="meta" style="word-break:break-all">Key: ${esc(d.totp.secret)}</p>
+      <form data-form="mfaEnroll" class="inline" style="margin-top:8px"><input name="code" inputmode="numeric" maxlength="6" placeholder="6-digit code" required><button class="primary" type="submit">Confirm</button></form>
+    </div>`;
+  } catch(e){ box.innerHTML = `<p class="error">${esc(e.message)}</p>`; }
+}
+async function confirmMfaEnroll(f){
+  const code = String(new FormData(f).get("code") || "").trim();
+  try {
+    const ch = await api(`/auth/v1/factors/${mfaFactorId}/challenge`, { method:"POST", body:{} });
+    const vd = await api(`/auth/v1/factors/${mfaFactorId}/verify`, { method:"POST", body:{ challenge_id: ch.id, code } });
+    if (vd && vd.access_token) saveSession(vd);
+    alert("Two-step sign-in is on. You'll enter a code from your app each time you sign in.");
+    renderAccount();
+  } catch(e){ alert("That code did not match. Use the newest code from your app. " + e.message); }
+}
+async function turnOffMfa(id){
+  if (!confirm("Turn off two-step sign-in?")) return;
+  try {
+    await api(`/auth/v1/factors/${id}`, { method:"DELETE" });
+    alert("Two-step sign-in is off.");
+    renderAccount();
+  } catch(e){ alert("Could not turn it off: " + e.message); }
+}
+
+let forumPosts = [];
+let forumReplies = [];
+let forumPolls = [];
+let forumVotes = [];
+async function loadForum(){
+  try {
+    forumPosts = (await api("/rest/v1/forum_posts?select=*&order=created_at.desc&limit=200")) || [];
+    const ids = forumPosts.map(p => p.id);
+    forumReplies = ids.length ? ((await api(`/rest/v1/forum_replies?select=*&post_id=in.(${ids.join(",")})&order=created_at.asc`)) || []) : [];
+    forumPolls = (await api("/rest/v1/forum_polls?select=*")) || [];
+    forumVotes = (await api("/rest/v1/forum_poll_votes?select=*")) || [];
+  } catch(e){ forumPosts = []; forumReplies = []; forumPolls = []; forumVotes = []; }
+  render();
+}
+function forumHTML(){
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const list = forumPosts.filter(p => !q || [p.title, p.body, p.zip_code, nameOf(p.author_id), ...(p.tags || [])].some(v => String(v || "").toLowerCase().includes(q)));
+  const top = me()
+    ? `<div class="row" style="justify-content:flex-start;gap:8px;margin:0"><button class="primary small" data-action="forumNew">+ New post</button><button class="primary small" data-action="eventNew">🎉 Post an event</button></div>`
+    : `<p class="meta">Anyone can read the forum. Sign in to post or reply.</p>`;
+  const cards = list.map(p => {
+    const count = forumReplies.filter(r => r.post_id === p.id).length;
+    const recent = forumReplies.filter(r => r.post_id === p.id).slice(-2);
+    const recentHTML = recent.map(r => `<div class="meta" style="padding:6px 0;border-top:1px solid var(--border)"><strong>${esc(nameOf(r.author_id))}</strong>: ${esc(String(r.body || "").slice(0, 140))}</div>`).join("");
+    return `<div class="card" data-action="forumOpen:${p.id}"><div class="cbody">
+      <h3>${esc(p.title)}</h3>
+      ${p.kind === "event" ? eventLine(p.event) : ""}
+      ${(p.tags || []).length ? `<p class="meta">${p.tags.map(t => "#" + esc(t)).join(" ")}</p>` : ""}
+      <p class="meta">${p.zip_code ? "Zip " + esc(p.zip_code) : "Zip not set"} · ${forumAvatar(p.author_id)} ${forumName(p.author_id)} · ${fmtPosted(p.created_at)}</p>
+      <p class="meta">${esc(String(p.body || "").slice(0, 160))}</p>
+      ${(p.photos || []).length ? `<img src="${esc(p.photos[0])}" alt="" style="width:100%;max-height:240px;object-fit:cover;border-radius:8px">` : ""}
+      ${recentHTML}
+      <div class="stats">${forumPolls.some(x => x.post_id === p.id) ? "<span>📊 Poll</span>" : ""}<span>💬 ${count} ${count === 1 ? "reply" : "replies"}</span>${count > 2 ? `<button class="link" data-action="forumOpen:${p.id}">View all</button>` : ""}</div>
+    </div></div>`;
+  }).join("");
+  const empty = `<div class="empty">${q ? "No posts match your search." : "No posts yet. Start the conversation."}</div>`;
+  return `<div style="grid-column:1/-1;display:grid;gap:12px">${top}${cards || empty}</div>`;
+}
+function openForumPost(id){
+  const p = forumPosts.find(x => x.id === id);
+  if (!p) return;
+  const replies = forumReplies.filter(r => r.post_id === id);
+  const repliesHTML = replies.map(r => `<div class="box">
+      <p class="meta">${forumAvatar(r.author_id)} ${forumName(r.author_id)} · ${r.zip_code ? "Zip " + esc(r.zip_code) : ""} · ${fmtPosted(r.created_at)}</p>
+      <p>${esc(r.body)}</p>
+      <button class="link" data-action="reportReply:${r.id}">Report</button>${r.author_id !== me() && me() ? ` <button class="link" data-action="dmOpen:${r.author_id}">Message</button>` : ""}${r.author_id === me() ? ` <button class="link" data-action="forumReplyDelete:${r.id}">Delete my reply</button>` : ""}
+    </div>`).join("") || `<p class="meta">No replies yet.</p>`;
+  document.getElementById("detailSheet").innerHTML = `
+    <h2>${esc(p.title)}${p.edited_at ? ' <span class="meta" style="font-size:.8rem">(edited)</span>' : ""}</h2>
+    ${(p.tags || []).length ? `<p class="meta">${p.tags.map(t => "#" + esc(t)).join(" ")}</p>` : ""}
+    <p class="meta">${p.zip_code ? "Zip " + esc(p.zip_code) : "Zip not set"} · ${forumAvatar(p.author_id)} ${forumName(p.author_id)} · ${fmtPosted(p.created_at)}</p>
+    <p>${esc(p.body)}</p>
+    ${(p.photos || []).map(u => `<img src="${esc(u)}" alt="" style="width:100%;border-radius:8px;margin-top:8px">`).join("")}
+    <div class="stats"><button class="link" data-action="reportPost:${p.id}">Report post</button>${p.author_id !== me() && me() ? ` <button class="link" data-action="dmOpen:${p.author_id}">Message author</button>` : ""}${p.author_id === me() ? ` <button class="link" data-action="forumEdit:${p.id}">Edit my post</button> <button class="link" data-action="forumDelete:${p.id}">Delete my post</button>` : ""}</div>
+    ${p.kind === "event" ? eventBox(p.event) : ""}
+    ${pollHTML(p.id)}
+    <h3>Replies</h3>
+    ${repliesHTML}
+    ${me()
+      ? `<form data-form="forumreply" data-id="${p.id}" class="inline-col" style="margin-top:10px"><textarea name="body" rows="2" maxlength="1000" placeholder="Write a reply" required></textarea><button class="primary" type="submit">Reply</button></form>`
+      : `<button class="small" data-action="signinPrompt" style="margin-top:10px">Sign in to reply</button>`}
+    <div class="row"><button data-action="closeOverlay:detailOverlay">Close</button></div>`;
+  openOverlay("detailOverlay");
+}
+function openNewPost(){
+  if (!me()) return openAuth("Sign in to post in the forum.");
+  document.getElementById("detailSheet").innerHTML = `
+    <h2>New post</h2>
+    <p class="meta">Describe what happened or share something with your neighbors. Describe behavior, and don't accuse people by name. Your zip code is shown with the post.</p>
+    <form data-form="forumpost" class="inline-col">
+      <label>Title<input name="title" maxlength="120" required></label>
+      <label>Message<textarea name="body" rows="5" maxlength="2000" required></textarea></label>
+      <label>Tags (optional, separated by commas)<input name="tags" maxlength="200" placeholder="yard sales, safety, events"></label>
+      <label>Photos (up to 6, 5 MB each)<input type="file" name="photos" accept="image/*" multiple></label>
+      <label>Poll question (optional)<input name="pollq" maxlength="200" placeholder="For example: Should we hold a yard sale day?"></label>
+      <label>Poll option 1<input name="opt1" maxlength="80"></label>
+      <label>Poll option 2<input name="opt2" maxlength="80"></label>
+      <label>Poll option 3 (optional)<input name="opt3" maxlength="80"></label>
+      <label>Poll option 4 (optional)<input name="opt4" maxlength="80"></label>
+      <div class="error" id="forumMsg"></div>
+      <div class="row"><button type="button" data-action="closeOverlay:detailOverlay">Cancel</button><button class="primary" type="submit">Post</button></div>
+    </form>`;
+  openOverlay("detailOverlay");
+}
+async function submitForumPost(f){
+  const d = new FormData(f);
+  const msg = document.getElementById("forumMsg");
+  msg.textContent = "Posting...";
+  try {
+    const files = d.getAll("photos").filter(x => x && x.size);
+    if (files.length > 6) throw new Error("Choose up to 6 photos per post.");
+    if (files.some(x => x.size > 5 * 1024 * 1024)) throw new Error("Each photo must be under 5 MB.");
+    const photoUrls = files.length ? await uploadForumPhotos(files) : [];
+    const rows = await api("/rest/v1/forum_posts", { method:"POST", prefer:"return=representation",
+      body:{ author_id: me(), title: String(d.get("title")).trim(), body: String(d.get("body")).trim(),
+        tags: String(d.get("tags") || "").split(",").map(t => t.trim().toLowerCase().replace(/^#/, "")).filter(Boolean).slice(0, 8), photos: photoUrls } });
+    const row = Array.isArray(rows) ? rows[0] : rows;
+    const pollQ = String(d.get("pollq") || "").trim();
+    const opts = [1, 2, 3, 4].map(i => String(d.get("opt" + i) || "").trim()).filter(Boolean);
+    if (pollQ && opts.length >= 2 && row) {
+      await api("/rest/v1/forum_polls", { method:"POST", prefer:"return=minimal", body:{ post_id: row.id, question: pollQ, options: opts } });
+    }
+    closeOverlay("detailOverlay");
+    await loadForum();
+    if (row && row.status !== "published") alert("Your post was sent for review before it appears.");
+  } catch(e){ msg.textContent = e.message; }
+}
+async function submitForumReply(f){
+  const body = String(new FormData(f).get("body")).trim();
+  const postId = f.dataset.id;
+  try {
+    const rows = await api("/rest/v1/forum_replies", { method:"POST", prefer:"return=representation",
+      body:{ post_id: postId, author_id: me(), body } });
+    const row = Array.isArray(rows) ? rows[0] : rows;
+    await loadForum();
+    openForumPost(postId);
+    if (row && row.status !== "published") alert("Your reply was sent for review before it appears.");
+  } catch(e){ alert(e.message); }
+}
+async function reportItem(kind, id){
+  if (!me()) return openAuth("Sign in to report.");
+  const reason = prompt("What is the problem? For example: threat, harassment, false accusation, or spam.");
+  if (!reason || !reason.trim()) return;
+  try {
+    await api("/rest/v1/forum_reports", { method:"POST", prefer:"return=minimal",
+      body:{ reporter_id: me(), post_id: kind === "post" ? id : null, reply_id: kind === "reply" ? id : null, reason: reason.trim() } });
+    alert("Thank you. The report was sent for review.");
+  } catch(e){ alert(e.message); }
+}
+
+function forumAvatar(uid){
+  const p = db.profiles[uid] || {};
+  return p.avatar_url
+    ? `<img src="${esc(p.avatar_url)}" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle">`
+    : `<span style="display:inline-block;width:26px;height:26px;border-radius:50%;background:#333;color:#fff;text-align:center;line-height:26px;font-size:.8rem;vertical-align:middle">${esc((p.display_name || "?").charAt(0).toUpperCase())}</span>`;
+}
+async function deleteForumPost(id){
+  if (!confirm("Delete this post and all its replies? This can't be undone.")) return;
+  try {
+    await api(`/rest/v1/forum_posts?id=eq.${id}`, { method:"DELETE", prefer:"return=minimal" });
+    closeOverlay("detailOverlay");
+    await loadForum();
+  } catch(e){ alert("Could not delete the post: " + e.message); }
+}
+async function deleteForumReply(id){
+  const r = forumReplies.find(x => x.id === id);
+  if (!r) return;
+  if (!confirm("Delete this reply?")) return;
+  try {
+    await api(`/rest/v1/forum_replies?id=eq.${id}`, { method:"DELETE", prefer:"return=minimal" });
+    await loadForum();
+    openForumPost(r.post_id);
+  } catch(e){ alert("Could not delete the reply: " + e.message); }
+}
+
+function forumName(uid){
+  return `<button class="link" data-action="openProfile:${uid}">${esc(nameOf(uid))}</button>`;
+}
+let dmWith = null;
+async function openDM(uid){
+  if (!me()) return openAuth("Sign in to send a private message.");
+  if (uid === me()) return;
+  dmWith = uid;
+  await renderDM();
+  openOverlay("threadOverlay");
+}
+async function renderDM(){
+  const uid = dmWith;
+  let msgs = [];
+  try {
+    msgs = (await api(`/rest/v1/direct_messages?select=*&or=(and(sender_id.eq.${me()},recipient_id.eq.${uid}),and(sender_id.eq.${uid},recipient_id.eq.${me()}))&order=created_at.asc`)) || [];
+  } catch(e){ msgs = []; }
+  markDMRead(uid);
+  document.getElementById("threadSheet").innerHTML = `
+    <h2>Private message</h2>
+    <p class="meta">With ${esc(nameOf(uid))}</p>
+    <div class="thread">${msgs.map(m => `<div class="bubble ${m.sender_id === me() ? "me" : ""}"><div>${esc(m.body)}</div>
+      <div class="meta">${new Date(m.created_at).toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"})}</div></div>`).join("") || "<p class='empty'>No messages yet.</p>"}</div>
+    <form data-form="dm" class="inline">
+      <input name="body" maxlength="1000" placeholder="Write a message" required>
+      <button class="primary" type="submit">Send</button>
+    </form>
+    <div class="row"><button data-action="closeOverlay:threadOverlay">Close</button></div>`;
+}
+async function sendDM(f){
+  const body = String(new FormData(f).get("body")).trim();
+  if (!body || !dmWith) return;
+  try {
+    await api("/rest/v1/direct_messages", { method:"POST", prefer:"return=minimal", body:{ sender_id: me(), recipient_id: dmWith, body } });
+    f.reset();
+    await renderDM();
+  } catch(e){ alert(e.message); }
+}
+
+async function uploadForumPhotos(files){
+  const t = await getToken();
+  const urls = [];
+  for (let i = 0; i < files.length; i++){
+    const file = files[i];
+    const path = `${me()}/${Date.now()}-${i}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+    const r = await fetch(`${SUPABASE_URL}/storage/v1/object/forum-photos/${path}`, {
+      method:"POST", headers:{ apikey:SUPABASE_ANON, Authorization:"Bearer " + t, "Content-Type": file.type || "image/jpeg" }, body: file });
+    if (!r.ok) throw new Error("A photo could not be uploaded. Try again.");
+    urls.push(`${SUPABASE_URL}/storage/v1/object/public/forum-photos/${path}`);
+  }
+  return urls;
+}
+
+async function renderInbox(body){
+  let dms = [];
+  try {
+    dms = (await api(`/rest/v1/direct_messages?select=*&or=(sender_id.eq.${me()},recipient_id.eq.${me()})&order=created_at.desc&limit=300`)) || [];
+  } catch(e){ dms = []; }
+  const convos = {};
+  for (const m of dms){
+    const other = m.sender_id === me() ? m.recipient_id : m.sender_id;
+    if (!convos[other]) convos[other] = { other, last: m, unread: 0 };
+    if (m.recipient_id === me() && !m.read_at) convos[other].unread++;
+  }
+  const dmRows = Object.values(convos).map(c => `<div class="listrow" data-action="dmOpen:${c.other}" style="cursor:pointer">
+      <div><strong>${esc(nameOf(c.other))}</strong><div class="meta">${esc(String(c.last.body).slice(0, 80))}</div></div>
+      <span class="meta">${fmtPosted(c.last.created_at)}</span>${c.unread ? ` <span class="badge hd">${c.unread} new</span>` : ""}
+    </div>`).join("");
+  const listingRows = threadGroups().map(g => `<div class="listrow" data-action="openThread:${g.listing_id}|${g.other}" style="cursor:pointer">
+      <div><strong>${esc(g.title)}</strong><div class="meta">${esc(nameOf(g.other))} · ${esc(g.last.body)}</div></div>
+      ${g.unread ? `<span class="badge hd">${g.unread} new</span>` : ""}
+    </div>`).join("");
+  body.innerHTML = `<div style="margin-top:12px">
+    <h3>Private messages</h3>
+    ${dmRows || '<p class="meta">No private messages yet. Tap Message on a forum post or a profile to start one.</p>'}
+    <h3 style="margin-top:18px">Listing messages</h3>
+    ${listingRows || '<p class="meta">No listing messages yet.</p>'}
+  </div>`;
+}
+
+function renderSuggest(){
+  const box = document.getElementById("searchSuggest");
+  const raw = document.getElementById("search").value.trim();
+  const q = raw.toLowerCase().replace(/^#/, "");
+  if (ui.view !== "forum" || !q) { box.hidden = true; box.innerHTML = ""; return; }
+  const tags = [...new Set(forumPosts.flatMap(p => p.tags || []))].filter(t => t.includes(q)).slice(0, 4);
+  const authorIds = [...new Set(forumPosts.map(p => p.author_id))].filter(uid => nameOf(uid).toLowerCase().includes(q)).slice(0, 3);
+  const posts = forumPosts.filter(p => String(p.title || "").toLowerCase().includes(q)).slice(0, 4);
+  const row = (html, action) => `<div data-action="${action}" style="padding:10px 12px;border-bottom:1px solid var(--border);cursor:pointer">${html}</div>`;
+  let html = "";
+  tags.forEach(t => { html += row(`<span class="meta">Tag</span> <strong>#${esc(t)}</strong>`, `forumTag:${esc(t)}`); });
+  authorIds.forEach(uid => { html += row(`<span class="meta">Author</span> <strong>${esc(nameOf(uid))}</strong>`, `forumAuthor:${uid}`); });
+  posts.forEach(p => { html += row(`<span class="meta">Post</span> <strong>${esc(p.title)}</strong>`, `forumOpen:${p.id}`); });
+  if (!html) html = `<div class="meta" style="padding:10px 12px">No matches. Press search to filter posts anyway.</div>`;
+  box.innerHTML = html;
+  box.hidden = false;
+}
+function pickTag(tag){
+  document.getElementById("search").value = "#" + tag;
+  document.getElementById("searchSuggest").hidden = true;
+  renderGrid();
+}
+function pickAuthor(uid){
+  document.getElementById("search").value = nameOf(uid);
+  document.getElementById("searchSuggest").hidden = true;
+  renderGrid();
+}
+
+async function markDMRead(uid){
+  try {
+    await api(`/rest/v1/direct_messages?recipient_id=eq.${me()}&sender_id=eq.${uid}&read_at=is.null`, { method:"PATCH", prefer:"return=minimal", body:{ read_at: new Date().toISOString() } });
+  } catch(e){}
+  updateUnread();
+}
+async function updateUnread(){
+  if (!me()) return;
+  let n = 0;
+  try { n = ((await api(`/rest/v1/direct_messages?select=id&recipient_id=eq.${me()}&read_at=is.null`)) || []).length; } catch(e){}
+  const btn = document.querySelector('#bottomNav button[data-action="nav:messages"]');
+  if (btn) btn.innerHTML = `💬 Messages${n ? ` <strong style="color:#d4a017">(${n})</strong>` : ""}`;
+}
+
+function pollHTML(postId){
+  const poll = forumPolls.find(x => x.post_id === postId);
+  if (!poll) return "";
+  const votes = forumVotes.filter(v => v.post_id === postId);
+  const total = votes.length;
+  const mine = votes.find(v => v.voter_id === me());
+  const rows = poll.options.map((opt, i) => {
+    const n = votes.filter(v => v.option_index === i).length;
+    const pct = total ? Math.round(100 * n / total) : 0;
+    const vote = me() && !mine ? `<button class="small" data-action="pollVote:${postId}:${i}">Vote</button>` : "";
+    return `<div style="margin:8px 0">
+      <div class="row" style="justify-content:space-between;margin:0"><span>${esc(opt)}${mine && mine.option_index === i ? " ✓" : ""}</span><span class="meta">${n} · ${pct}%</span></div>
+      <div style="height:6px;background:var(--border);border-radius:4px;margin:4px 0"><div style="height:6px;width:${pct}%;background:var(--accent);border-radius:4px"></div></div>
+      ${vote}
+    </div>`;
+  }).join("");
+  return `<div class="box"><strong>Poll: ${esc(poll.question)}</strong>
+    <p class="meta">${total} vote${total === 1 ? "" : "s"}${me() ? (mine ? " · you voted" : "") : " · sign in to vote"}</p>${rows}</div>`;
+}
+async function pollVote(arg){
+  if (!me()) return openAuth("Sign in to vote.");
+  const [postId, idx] = arg.split(":");
+  try {
+    await api("/rest/v1/forum_poll_votes", { method:"POST", prefer:"return=minimal", body:{ post_id: postId, voter_id: me(), option_index: Number(idx) } });
+    await loadForum();
+    openForumPost(postId);
+  } catch(e){ alert(e.message); }
+}
+
+function openEditPost(id){
+  const p = forumPosts.find(x => x.id === id);
+  if (!p || p.author_id !== me()) return;
+  document.getElementById("detailSheet").innerHTML = `
+    <h2>Edit post</h2>
+    <p class="meta">Changes are checked against the word filter. Photos and polls can't be changed here.</p>
+    <form data-form="forumedit" data-id="${p.id}" class="inline-col">
+      <label>Title<input name="title" maxlength="120" required value="${esc(p.title)}"></label>
+      <label>Message<textarea name="body" rows="5" maxlength="2000" required>${esc(p.body)}</textarea></label>
+      <label>Tags (separated by commas)<input name="tags" maxlength="200" value="${esc((p.tags || []).join(", "))}"></label>
+      <div class="error" id="forumMsg"></div>
+      <div class="row"><button type="button" data-action="forumOpen:${p.id}">Cancel</button><button class="primary" type="submit">Save changes</button></div>
+    </form>`;
+  openOverlay("detailOverlay");
+}
+async function submitForumEdit(f){
+  const d = new FormData(f);
+  const id = f.dataset.id;
+  const msg = document.getElementById("forumMsg");
+  msg.textContent = "Saving...";
+  try {
+    await api(`/rest/v1/forum_posts?id=eq.${id}`, { method:"PATCH", prefer:"return=minimal",
+      body:{ title: String(d.get("title")).trim(), body: String(d.get("body")).trim(), edited_at: new Date().toISOString(),
+        tags: String(d.get("tags") || "").split(",").map(t => t.trim().toLowerCase().replace(/^#/, "")).filter(Boolean).slice(0, 8) } });
+    await loadForum();
+    openForumPost(id);
+  } catch(e){ msg.textContent = e.message; }
+}
+
+function eventLine(ev){
+  if (!ev) return "";
+  const when = [ev.date ? fmtDate(ev.date) : "", ev.time_from ? (ev.time_to ? `${ev.time_from} to ${ev.time_to}` : ev.time_from) : ""].filter(Boolean).join(" · ");
+  return `<p class="meta">🎉 ${esc(when)}${ev.location ? " · 📍 " + esc(ev.location) : ""}</p>`;
+}
+function eventBox(ev){
+  if (!ev) return "";
+  return `<div class="box bidbox"><strong>🎉 Event details</strong>
+    <p style="margin:6px 0 0">${ev.organizer ? "<strong>Hosted by:</strong> " + esc(ev.organizer) + "<br>" : ""}${ev.date ? "<strong>Date:</strong> " + esc(fmtDate(ev.date)) + "<br>" : ""}${ev.time_from ? "<strong>Time:</strong> " + esc(ev.time_from) + (ev.time_to ? " to " + esc(ev.time_to) : "") + "<br>" : ""}${ev.location ? "<strong>Location:</strong> " + esc(ev.location) + "<br>" : ""}${ev.contact ? "<strong>Contact / links:</strong> " + esc(ev.contact) : ""}</p>
+  </div>`;
+}
+function openNewEvent(){
+  if (!me()) return openAuth("Sign in to post an event.");
+  document.getElementById("detailSheet").innerHTML = `
+    <h2>Post an event</h2>
+    <p class="meta">Yard sales, block parties, and neighborhood events. Your zip code is shown with the event.</p>
+    <form data-form="forumevent" class="inline-col">
+      <label>Event name<input name="title" maxlength="120" required placeholder="Block party on Maple Street"></label>
+      <label>Event planner or organization(s)<input name="organizer" maxlength="120" required></label>
+      <label>Location<input name="location" maxlength="160" required placeholder="Address or meeting spot"></label>
+      <label>Date<input name="date" type="date" required></label>
+      <label>Time from<input name="time_from" type="time" required></label>
+      <label>Time to<input name="time_to" type="time"></label>
+      <label>Contact / links<input name="contact" maxlength="300" placeholder="Phone, email, or website"></label>
+      <label>Details (optional)<textarea name="description" rows="3" maxlength="1000"></textarea></label>
+      <div class="error" id="forumMsg"></div>
+      <div class="row"><button type="button" data-action="closeOverlay:detailOverlay">Cancel</button><button class="primary" type="submit">Post event</button></div>
+    </form>`;
+  openOverlay("detailOverlay");
+}
+async function submitForumEvent(f){
+  const d = new FormData(f);
+  const msg = document.getElementById("forumMsg");
+  msg.textContent = "Posting...";
+  const event = {
+    organizer: String(d.get("organizer") || "").trim(),
+    location: String(d.get("location") || "").trim(),
+    date: String(d.get("date") || ""),
+    time_from: String(d.get("time_from") || ""),
+    time_to: String(d.get("time_to") || ""),
+    contact: String(d.get("contact") || "").trim()
+  };
+  const title = String(d.get("title") || "").trim();
+  const body = String(d.get("description") || "").trim() || `Hosted by ${event.organizer}. See the event details.`;
+  try {
+    const rows = await api("/rest/v1/forum_posts", { method:"POST", prefer:"return=representation",
+      body:{ author_id: me(), kind: "event", title, body, event } });
+    const row = Array.isArray(rows) ? rows[0] : rows;
+    closeOverlay("detailOverlay");
+    await loadForum();
+    if (row && row.status !== "published") alert("Your event was sent for review before it appears.");
+  } catch(e){ msg.textContent = e.message; }
+}
+
+function openAccount(){
+  if (!me()) return openAuth("Sign in to open your account.");
+  openOverlay("accountOverlay");
+  renderAccount();
+}
+function renderAccount(){
+  if (!me()) return;
+  document.querySelectorAll("#accountTabs button").forEach(b => b.classList.toggle("active", b.dataset.action === "acct:" + ui.accountTab));
+  const body = document.getElementById("accountBody");
+  const t = ui.accountTab;
+  if (t === "profile") {
+    const p = db.profiles[me()] || {};
+    const st = sellerStats(me());
+    const ratingBox = `<div class="box" style="margin-top:12px"><strong>Your seller rating</strong>
+      <div style="margin-top:4px">${st
+        ? `<span class="stars">${stars(st.avg)}</span> ${st.avg} from ${st.count} rating${st.count > 1 ? "s" : ""} · ${st.rec}% would recommend`
+        : "No ratings yet. Buyers can rate you after a sale."}</div></div>`;
+    const avatarPreview = p.avatar_url
+      ? `<div style="margin-top:14px;display:flex;gap:12px;align-items:center"><img src="${esc(p.avatar_url)}" alt="Your profile photo" style="width:96px;height:96px;border-radius:50%;object-fit:cover"><span class="meta">Your current photo. Buyers see this on your profile.</span></div>`
+      : "";
+    const avatarBox = `${avatarPreview}<form data-form="avatar" class="inline-col" style="margin-top:14px">
+      <label>Profile photo${p.avatar_url ? "" : " (add one so buyers recognize you)"}<input type="file" name="photo" accept="image/*" required></label>
+      <button class="small" type="submit">Upload photo</button></form>`;
+    const zipBlock = p.zip_code
+      ? `<div class="note" style="margin-top:14px"><strong>Home zip code:</strong> ${esc(p.zip_code)} (locked). Your listings and posts are tagged with this zip.</div>
+         <details style="margin-top:8px"><summary>Request a zip code change</summary>
+           <form data-form="zipchange" class="inline-col" style="margin-top:8px">
+             <label>New zip code<input name="requested_zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></label>
+             <label>Reason (for example, you moved)<input name="reason" maxlength="200"></label>
+             <button class="small" type="submit">Submit request</button>
+           </form></details>`
+      : `<form data-form="zip" class="inline-col" style="margin-top:14px">
+           <label>Home zip code (set once)<input name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></label>
+           <button class="primary small" type="submit">Save zip code</button>
+         </form>`;
+    body.innerHTML = `<form data-form="profile" class="inline-col" style="margin-top:12px">
+      <label>Display name<input name="display_name" maxlength="40" value="${esc(p.display_name || "")}" required></label>
+      <label>City<input name="city" maxlength="60" value="${esc(p.city || "")}"></label>
+      <button class="primary" type="submit">Save profile</button></form>
+      <p class="note">Your name and city appear on your listings and profile.</p>${ratingBox}${avatarBox}${zipBlock}`;
+  } else if (t === "listings") {
+    const mine = db.listings.filter(l => l.owner_id === me());
+    body.innerHTML = `<div class="row" style="justify-content:flex-start;margin-top:12px"><button class="primary small" data-action="openPost">+ New listing</button></div>` +
+      (mine.map(l => `<div class="listrow"><div><strong>${esc(l.title)}</strong>
+        <div class="meta">${esc(l.sale_type)} · ${money(l.price)} · ${l.is_sold ? "Sold" : "Available"} · ${l.views_count || 0} views · ${likesOf(l.id)} likes</div></div>
+        <div class="row" style="justify-content:flex-start">
+          <button class="small" data-action="open:${l.id}">View</button>
+          <button class="small" data-action="editListing:${l.id}">Edit</button>
+          <button class="small" data-action="${l.is_sold ? "unmarkSold" : "markSold"}:${l.id}">${l.is_sold ? "Available" : "Sold"}</button>
+          <button class="small danger" data-action="deleteListing:${l.id}">Delete</button></div></div>`).join("")
+        || `<p class="empty">You haven't posted anything yet.</p>`);
+  } else if (t === "favorites") {
+    const favs = db.listings.filter(l => db.saves.includes(l.id));
+    body.innerHTML = `<div style="margin-top:12px">` + (favs.map(l => `<div class="listrow"><div><strong>${esc(l.title)}</strong>
+        <div class="meta">${esc(nameOf(l.owner_id))} · ${l.sale_type === "fixed" ? money(l.price) : esc(l.sale_type)}</div></div>
+        <div class="row" style="justify-content:flex-start"><button class="small" data-action="open:${l.id}">View</button><button class="small" data-action="toggleSave:${l.id}">Remove</button></div></div>`).join("")
+        || `<p class="empty">No saved items yet. Tap 🔖 on a listing to save it.</p>`) + `</div>`;
+  } else if (t === "privacy") {
+    body.innerHTML = `<p class="empty">Loading your privacy settings...</p>`;
+    renderPrivacy(body);
+  } else if (t === "security") {
+    body.innerHTML = `<p class="empty">Loading your security settings...</p>`;
+    renderSecurity(body);
+  } else if (t === "messages") {
+    body.innerHTML = `<p class="empty">Loading messages...</p>`;
+    renderInbox(body);
+  } else if (t === "password") {
+    body.innerHTML = `<form data-form="password" class="inline-col" style="margin-top:12px">
+      <label>New password (at least 6 characters)<input name="pw" type="password" minlength="6" required autocomplete="new-password"></label>
+      <button class="primary" type="submit">Update password</button></form>`;
+  }
+}
+function threadGroups(){
+  const relevant = db.messages.filter(m => m.sender_id === me() || m.recipient_id === me());
+  const groups = {};
+  for (const m of relevant) {
+    const other = m.sender_id === me() ? m.recipient_id : m.sender_id;
+    const key = m.listing_id + "|" + other;
+    if (!groups[key]) groups[key] = { listing_id:m.listing_id, other, title:(db.listings.find(l => l.id === m.listing_id) || {}).title || "Listing", last:m, unread:0 };
+    groups[key].last = m;
+    if (m.recipient_id === me() && !m.read) groups[key].unread++;
+  }
+  return Object.values(groups).sort((a,b) => new Date(b.last.created_at) - new Date(a.last.created_at));
+}
+async function openThread(arg){
+  const [lid, other] = arg.split("|");
+  ui.thread = { lid, other };
+  try { await api(`/rest/v1/messages?listing_id=eq.${lid}&sender_id=eq.${other}&recipient_id=eq.${me()}&read=eq.false`, { method:"PATCH", body:{ read:true }, prefer:"return=minimal" }); } catch(e){}
+  await loadAll();
+  openOverlay("threadOverlay");
+  renderThread();
+}
+function renderThread(){
+  if (!ui.thread) return;
+  const { lid, other } = ui.thread;
+  const l = db.listings.find(x => x.id === lid);
+  const msgs = db.messages.filter(m => m.listing_id === lid &&
+    ((m.sender_id === me() && m.recipient_id === other) || (m.sender_id === other && m.recipient_id === me())));
+  document.getElementById("threadSheet").innerHTML = `
+    <h2>${esc(l ? l.title : "Listing")}</h2>
+    <p class="meta">Conversation with ${esc(nameOf(other))}</p>
+    <div class="thread">${msgs.map(m => `<div class="bubble ${m.sender_id === me() ? "me" : ""}"><div>${esc(m.body)}</div>
+      <div class="meta">${new Date(m.created_at).toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"})}</div></div>`).join("") || "<p class='empty'>No messages.</p>"}</div>
+    <form data-form="message" data-id="${lid}" data-to="${other}" class="inline">
+      <input name="body" maxlength="1000" placeholder="Write a reply" required><button class="primary" type="submit">Send</button></form>
+    <div class="row"><button data-action="closeOverlay:threadOverlay">Close</button></div>`;
+}
+async function saveProfile(f){
+  const d = new FormData(f);
+  try {
+    await api(`/rest/v1/profiles?id=eq.${me()}`, { method:"PATCH", body:{ display_name:String(d.get("display_name")).trim(), city:String(d.get("city")).trim() || null }, prefer:"return=minimal" });
+    await refreshAll(); alert("Profile saved.");
+  } catch(e){ alert(e.message); }
+}
+async function changePassword(f){
+  const pw = String(new FormData(f).get("pw"));
+  try { await api("/auth/v1/user", { method:"PUT", body:{ password:pw } }); f.reset(); alert("Password updated."); }
+  catch(e){ alert(e.message); }
+}
+
+// ---- Auth ----
+function openAuth(message){
+  showAuthForm();
+  document.getElementById("authMsg").textContent = message || "";
+  openOverlay("authOverlay");
+}
+function setAuthMode(mode){
+  ui.authMode = mode;
+  const signup = mode === "signup";
+  document.getElementById("authTitle").textContent = signup ? "Create account" : "Sign in";
+  document.getElementById("authSubmit").textContent = signup ? "Sign up" : "Sign in";
+  document.getElementById("authSwitch").textContent = signup ? "Have an account? Sign in" : "Need an account? Sign up";
+  document.getElementById("signupFields").hidden = !signup;
+  document.getElementById("forgotLink").hidden = signup;
+  document.querySelectorAll("#signupFields input, #signupFields select").forEach(i => i.required = signup);
+}
+const LS_PENDING_PROFILE = "yard_pending_profile";
+const AGE_GROUPS = ["18-23","24-29","30-35","36-41","42-47","48-53","54-59","60-65","66+"];
+function makeUsername(first, last){
+  const clean = t => String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z]/g,"");
+  const f = clean(first), l = clean(last).charAt(0).toUpperCase();
+  const base = (f ? f.charAt(0).toUpperCase() + f.slice(1).toLowerCase() : "User") + l;
+  const alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
+  const bytes = crypto.getRandomValues(new Uint8Array(5));
+  let code = ""; for (const b of bytes) code += alphabet[b % alphabet.length];
+  return `${base}-${code}`;
+}
+function readPending(){
+  try { return JSON.parse(localStorage.getItem(LS_PENDING_PROFILE) || "null"); } catch(e){ return null; }
+}
+async function applyPendingProfile(profile){
+  if (!profile || !me()) return;
+  let body = { ...profile };
+  for (let attempt = 0; attempt < 5; attempt++){
+    try {
+      await api(`/rest/v1/profiles?id=eq.${me()}&zip_code=is.null`, { method:"PATCH", body, prefer:"return=minimal" });
+      try { localStorage.removeItem(LS_PENDING_PROFILE); } catch(e){}
+      return;
+    } catch(e){
+      const taken = /duplicate key|unique/i.test(e.message);
+      if (!taken || !body.username) { alert("Could not save your profile: " + e.message); return; }
+      body.username = makeUsername(body.first_name, body.last_name);
+      body.display_name = body.username;
+    }
+  }
+  alert("Could not create a unique username. Please contact us.");
+}
+async function submitAuth(f){
+  const msg = document.getElementById("authMsg");
+  const d = new FormData(f);
+  const signingUp = ui.authMode === "signup";
+  const zip = String(d.get("zip") || "").trim();
+  const first = String(d.get("first_name") || "").trim();
+  const last = String(d.get("last_name") || "").trim();
+  const ageGroup = String(d.get("age_group") || "");
+  let profileFromForm = null;
+  if (signingUp) {
+    if (!first || !last) { msg.textContent = "Enter your first and last name."; return; }
+    if (!AGE_GROUPS.includes(ageGroup)) { msg.textContent = "Choose your age group."; return; }
+    if (!d.get("age18")) { msg.textContent = "You must confirm you are 18 or older to create an account."; return; }
+    if (!/^[0-9]{5}$/.test(zip)) { msg.textContent = "Enter your 5-digit home zip code to create an account."; return; }
+    const username = makeUsername(first, last);
+    profileFromForm = { first_name: first, last_name: last, age_group: ageGroup, username, display_name: username, zip_code: zip, age_18_confirmed_at: new Date().toISOString() };
+  }
+  msg.textContent = "Working...";
+  const path = ui.authMode === "signup" ? "/auth/v1/signup" : "/auth/v1/token?grant_type=password";
+  const r = await authCall(path, { email:String(d.get("email")).trim(), password:String(d.get("password")) });
+  if (!r.ok) { msg.textContent = r.data.msg || r.data.error_description || r.data.message || "Something went wrong. Try again."; return; }
+  if (!r.data.access_token) {
+    if (signingUp) { try { localStorage.setItem(LS_PENDING_PROFILE, JSON.stringify(profileFromForm)); } catch(e){} }
+    msg.textContent = "Account created. Check your email to confirm, then sign in.";
+    setAuthMode("signin");
+    return;
+  }
+  const totp = (r.data.user && r.data.user.factors || []).find(x => x.factor_type === "totp" && x.status === "verified");
+  if (!signingUp && totp) {
+    pendingMfa = { factorId: totp.id, access: r.data.access_token };
+    document.getElementById("authForm").hidden = true;
+    document.getElementById("mfaForm").hidden = false;
+    msg.textContent = "Enter the 6-digit code from your authenticator app.";
+    return;
+  }
+  saveSession(r.data);
+  await applyPendingProfile(signingUp ? profileFromForm : readPending());
+  f.reset(); msg.textContent = "";
+  closeOverlay("authOverlay");
+  renderAuthButtons();
+  await refreshAll();
+}
+async function logout(){
+  try { await authCall("/auth/v1/logout", {}); } catch(e){}
+  clearSession();
+  ui.plan = "free";
+  db.saves = []; db.messages = [];
+  renderAuthButtons();
+  closeOverlay("accountOverlay");
+  await refreshAll();
+}
+
+// ---- Plans and checkout ----
+function showPlan(){
+  document.getElementById("planNote").textContent = me()
+    ? "Payments are processed by Stripe. Test card: 4242 4242 4242 4242, any future date, any CVC."
+    : "Sign in first to start the paid plan.";
+  openOverlay("planOverlay");
+}
+async function startCheckout(){
+  const note = document.getElementById("planNote");
+  const token = await getToken();
+  if (!token) { closeOverlay("planOverlay"); openAuth("Sign in first to start the paid plan."); return; }
+  note.textContent = "Opening secure checkout...";
+  try {
+    const r = await fetch(SUPABASE_URL + "/functions/v1/start-checkout", {
+      method:"POST", headers:{ apikey:SUPABASE_ANON, Authorization:"Bearer " + token, "Content-Type":"application/json" }, body:"{}" });
+    const data = await r.json().catch(() => ({}));
+    if (data.url) { window.location.href = data.url; return; }
+    note.textContent = "Checkout could not start: " + (data.error || ("status " + r.status));
+  } catch(e){ note.textContent = "Network error starting checkout. Try again."; }
+}
+
+// ---- Form handling ----
+function refreshFormOnChange(){ refreshPostForm(); }
+document.getElementById("postForm").addEventListener("change", e => {
+  const t = e.target;
+  if (t.name === "sale" && !isPaid() && t.value !== "fixed") { t.value = "fixed"; showPlan(); }
+  if (t.name === "hd" && !isPaid() && t.checked) { t.checked = false; showPlan(); }
+  if (t.id === "photoInput" && !isPaid() && t.files.length > 1) alert("Free plan allows 1 photo. Upgrade for more.");
+  refreshFormOnChange();
+});
+document.getElementById("search").addEventListener("input", () => { renderGrid(); renderSuggest(); });
+document.getElementById("search").addEventListener("blur", () => setTimeout(() => { document.getElementById("searchSuggest").hidden = true; }, 200));
+document.getElementById("sort").addEventListener("change", renderGrid);
+document.getElementById("upgradeBtn").addEventListener("click", startCheckout);
+document.getElementById("forgotLink").addEventListener("click", e => { e.preventDefault(); sendPasswordReset(); });
+document.getElementById("authSwitch").addEventListener("click", e => {
+  e.preventDefault();
+  setAuthMode(ui.authMode === "signin" ? "signup" : "signin");
+  document.getElementById("authMsg").textContent = "";
+});
+
+document.addEventListener("submit", e => {
+  const f = e.target;
+  if (!f.dataset || !f.dataset.form) return;
+  e.preventDefault();
+  switch (f.dataset.form) {
+    case "listing": submitListing(f); break;
+    case "auth": submitAuth(f); break;
+    case "bid": placeBid(f); break;
+    case "openroom": openBidRoom(f); break;
+    case "offer": placeOffer(f); break;
+    case "message": sendMessage(f); break;
+    case "zip": saveZip(f); break;
+    case "zipchange": requestZipChange(f); break;
+    case "avatar": saveAvatar(f); break;
+    case "mfa": verifySignInCode(f); break;
+    case "mfaEnroll": confirmMfaEnroll(f); break;
+    case "forumpost": submitForumPost(f); break;
+    case "forumreply": submitForumReply(f); break;
+    case "dm": sendDM(f); break;
+    case "forumedit": submitForumEdit(f); break;
+    case "forumevent": submitForumEvent(f); break;
+    case "review": submitReview(f); break;
+    case "profile": saveProfile(f); break;
+    case "password": changePassword(f); break;
+  }
+});
+
+// ---- Click actions (one handler for every button and card) ----
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-action]");
+  if (!el) return;
+  const [a, ...rest] = el.dataset.action.split(":");
+  const arg = rest.join(":");
+  const actions = {
+    view: () => { ui.view = arg; if (arg === "forum") loadForum(); else render(); },
+    cat: () => { ui.category = arg; render(); },
+    open: () => openDetail(arg),
+    openProfile: () => openProfile(arg),
+    openPost: () => openPost(arg),
+    editListing: () => openPost(arg),
+    closeOverlay: () => closeOverlay(arg),
+    auth: () => me() ? logout() : (setAuthMode("signin"), openAuth("")),
+    openAccount: () => openAccount(),
+    legal: () => openLegal(arg),
+    forumNew: () => openNewPost(),
+    eventNew: () => openNewEvent(),
+    forumOpen: () => openForumPost(arg),
+    forumDelete: () => deleteForumPost(arg),
+    dmOpen: () => openDM(arg),
+    forumTag: () => pickTag(arg),
+    forumAuthor: () => pickAuthor(arg),
+    pollVote: () => pollVote(arg),
+    forumEdit: () => openEditPost(arg),
+    forumReplyDelete: () => deleteForumReply(arg),
+    reportPost: () => reportItem("post", arg),
+    reportReply: () => reportItem("reply", arg),
+    unsubscribeAll: () => unsubscribeAll(),
+    deleteAccount: () => deleteAccount(),
+    mfaSetup: () => startMfaSetup(),
+    mfaOff: () => turnOffMfa(arg),
+    nav: () => navTo(arg),
+    acct: () => { ui.accountTab = arg; renderAccount(); },
+    openThread: () => openThread(arg),
+    openPlan: () => showPlan(),
+    signinPrompt: () => { closeOverlay("detailOverlay"); openAuth("Sign in to continue."); },
+    toggleLike: () => toggleLike(arg),
+    toggleSave: () => toggleSave(arg),
+    markSold: () => setSold(arg, true),
+    unmarkSold: () => setSold(arg, false),
+    deleteListing: () => deleteListing(arg),
+    purchaseToken: () => purchaseToken(arg),
+    acceptOffer: () => acceptOffer(arg),
+    saveCard: () => openCardSetup(),
+    startPayouts: () => startPayouts(),
+  };
+  if (actions[a]) actions[a]();
+});
+
+// Close sheets by tapping the dark background
+["detailOverlay","profileOverlay","threadOverlay","accountOverlay","postOverlay","planOverlay","authOverlay","cardOverlay"].forEach(id =>
+  document.getElementById(id).addEventListener("click", e => { if (e.target.id === id) closeOverlay(id); }));
+
+// ---- Save a card (Stripe SetupIntent; charged only when a sale completes) ----
+const STRIPE_PK = "pk_test_51UPnorPqwu3JpbY6w79WWLBLyVm0BT0DweTTvHthc186uqcKp4e5fFmLU89FgSIeaY7pURXmieaw4hAEjLbuYQPq0038Fawapt";
+let stripeJs = null;
+function openCardSetup(){
+  if (!me()) return openAuth("Sign in to save a card.");
+  if (!window.Stripe) return alert("The payment form did not load. Check your connection and try again.");
+  stripeJs = stripeJs || window.Stripe(STRIPE_PK);
+  document.getElementById("cardSheet").innerHTML = `
+    <h2>Save a card</h2>
+    <p class="meta">Stripe stores your card. It is not charged when you bid. Test card: 4242 4242 4242 4242, any future date, any CVC.</p>
+    <form id="cardForm">
+      <div id="cardElement" style="padding:12px;border:1px solid var(--border);border-radius:8px;margin:12px 0"></div>
+      <div id="cardError" style="color:var(--sold);min-height:20px"></div>
+      <div class="row"><button type="button" data-action="closeOverlay:cardOverlay">Cancel</button><button class="primary" id="cardSave" type="submit">Save card</button></div>
+    </form>`;
+  const card = stripeJs.elements().create("card");
+  card.mount("#cardElement");
+  openOverlay("cardOverlay");
+  document.getElementById("cardForm").onsubmit = async e => {
+    e.preventDefault();
+    const btn = document.getElementById("cardSave"), err = document.getElementById("cardError");
+    btn.disabled = true; btn.textContent = "Saving..."; err.textContent = "";
+    const call = async (payload) => {
+      const token = await getToken();
+      const r = await fetch(SUPABASE_URL + "/functions/v1/save-card", {
+        method:"POST", headers:{ apikey:SUPABASE_ANON, Authorization:"Bearer " + token, "Content-Type":"application/json" },
+        body: JSON.stringify(payload) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || ("Save failed (" + r.status + ")"));
+      return d;
+    };
+    try {
+      const { client_secret } = await call({ action:"create" });
+      const res = await stripeJs.confirmCardSetup(client_secret, { payment_method: { card } });
+      if (res.error) throw new Error(res.error.message);
+      await call({ action:"confirm", setup_intent_id: res.setupIntent.id });
+      closeOverlay("cardOverlay");
+      await refreshAll(ui.detailId);
+    } catch(ex) {
+      err.textContent = ex.message;
+      btn.disabled = false; btn.textContent = "Save card";
+    }
+  };
+}
+
+// ---- Seller payouts (Stripe Connect Express) ----
+async function callFn(name, payload){
+  const token = await getToken();
+  const r = await fetch(SUPABASE_URL + "/functions/v1/" + name, {
+    method:"POST", headers:{ apikey:SUPABASE_ANON, Authorization:"Bearer " + token, "Content-Type":"application/json" },
+    body: JSON.stringify(payload || {}) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || ("Request failed (" + r.status + ")"));
+  return d;
+}
+async function startPayouts(){
+  if (!me()) return openAuth("Sign in first.");
+  try { const d = await callFn("seller-onboard", { action:"start" }); window.location.href = d.url; }
+  catch(e){ alert(e.message); }
+}
+async function handleSellerReturn(){
+  if (!/seller=/.test(location.search)) return;
+  history.replaceState(null, "", location.pathname);
+  try {
+    const d = await callFn("seller-onboard", { action:"status" });
+    await loadAll();
+    alert(d.ready ? "Payouts are set up. You can now open bid rooms." : "Stripe still needs more information. Tap Get paid to finish.");
+  } catch(e){ alert(e.message); }
+}
+
+// ---- Live updates ----
+const typing = () => { const a = document.activeElement; return !!a && !!document.getElementById("detailSheet") && document.getElementById("detailSheet").contains(a) && ["INPUT","TEXTAREA","SELECT"].includes(a.tagName); };
+async function liveRefresh(){
+  await loadAll();
+  if (!ui.detailId || !isOpen("detailOverlay")) return;
+  if (typing()) ui.pendingDetail = true; else openDetail(ui.detailId);
+}
+document.addEventListener("focusout", e => {
+  if (!ui.pendingDetail || !e.target.closest || !e.target.closest("#detailSheet")) return;
+  setTimeout(() => { if (!typing() && ui.detailId && isOpen("detailOverlay")) { ui.pendingDetail = false; openDetail(ui.detailId); } }, 150);
+});
+function startLive(){
+  if (!window.supabase || !window.supabase.createClient) return;
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+  client.channel("yard-live")
+    .on("postgres_changes", { event:"*", schema:"public", table:"bids" }, () => liveRefresh())
+    .on("postgres_changes", { event:"INSERT", schema:"public", table:"messages" }, () => liveRefresh())
+    .subscribe();
+  setInterval(() => { if (ui.detailId && isOpen("detailOverlay")) liveRefresh(); }, 30000);
+}
+
+// Start: draw the page, then load shared data and this user's status
+render();
+loadAll().then(() => { startLive(); handleSellerReturn(); handleRecoveryLink(); loadForum(); });
+</script>
+</body>
+</html>
